@@ -1,0 +1,1186 @@
+<!DOCTYPE html><html lang="zh-Hant-HK"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>金巴崙長老會耀道中學 倫理與宗教科 DSE 學習平台</title>
+<style>
+:root{--main:#1f4e79;--accent:#f2a900;--bg:#f6f8fb;--card:#fff;--text:#222;--ok:#2e8b57;--bad:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+header{background:var(--main);color:#fff;padding:1rem;text-align:center}
+header img{height:60px;vertical-align:middle;margin-right:.5rem}
+header h1{display:inline;font-size:1.4rem;vertical-align:middle}
+header .en{font-size:.85rem;opacity:.85;margin:.2rem 0}
+header .motto{margin:.3rem 0 0;color:var(--accent);font-weight:bold;letter-spacing:.1rem}
+nav{display:flex;flex-wrap:wrap;justify-content:center;background:#163a5c;position:sticky;top:0;z-index:9}
+nav button{background:none;border:none;color:#fff;padding:.7rem .85rem;font-size:.95rem;cursor:pointer}
+nav button.active,nav button:hover{background:var(--accent);color:#000}
+main{max-width:1050px;margin:auto;padding:1rem}
+section{display:none}section.show{display:block}
+.card{background:var(--card);border-radius:10px;padding:1.1rem 1.3rem;margin:1rem 0;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.card h3{margin-top:0;color:var(--main)}
+.card h4,section h4{color:var(--main);margin:.8rem 0 .3rem}
+table{width:100%;border-collapse:collapse;margin:.5rem 0;font-size:.95rem}
+th,td{border:1px solid #ccd;padding:.45rem;text-align:left;vertical-align:top}
+th{background:var(--main);color:#fff}
+.tag{display:inline-block;background:var(--accent);color:#000;border-radius:4px;padding:0 .4rem;font-size:.8rem;margin:0 .3rem .3rem 0}
+details{background:#eef3f9;border-left:4px solid var(--main);padding:.5rem 1rem;margin:.5rem 0;border-radius:6px}
+details.sup{border-left-color:#8a4b2b;background:#f9f1ec}
+summary{cursor:pointer;font-weight:bold}
+.warn{background:#fff4e0;border-left:4px solid var(--accent);padding:.6rem 1rem;border-radius:6px}
+.tip{background:#e8f6ec;border-left:4px solid var(--ok);padding:.5rem 1rem;border-radius:6px;margin:.4rem 0}
+.err{background:#fdecea;border-left:4px solid var(--bad);padding:.5rem 1rem;border-radius:6px;margin:.4rem 0}
+.verse{background:#f3eefb;border-left:4px solid #6a4c93;padding:.6rem 1rem;border-radius:6px;font-style:italic}
+.subnav{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+.subnav button,.filter button{border:1px solid var(--main);background:#fff;color:var(--main);border-radius:20px;padding:.3rem .8rem;cursor:pointer}
+.subnav button.on,.filter button.on{background:var(--main);color:#fff}
+.btn{display:inline-block;background:var(--accent);color:#000;padding:.6rem 1.1rem;border-radius:8px;text-decoration:none;font-weight:bold;border:none;cursor:pointer;margin:.2rem}
+.big{font-size:2.2rem;font-weight:bold;color:var(--main)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem}
+.quiz-opt{display:block;margin:.3rem 0;padding:.45rem .7rem;border:1px solid #ccd;border-radius:6px;cursor:pointer;background:#fff}
+.quiz-opt.correct{background:#c8f0d0}.quiz-opt.wrong{background:#f8c8c8}
+.explain{font-size:.9rem;color:#444;display:none;margin-top:.3rem}
+input[type=search]{width:100%;padding:.6rem;font-size:1rem;border:1px solid #aab;border-radius:6px}
+input[type=checkbox]{transform:scale(1.25);margin-right:.5rem}
+.progress{height:14px;background:#dde;border-radius:7px;overflow:hidden}
+.progress div{height:100%;background:var(--ok);width:0}
+footer{text-align:center;font-size:.85rem;color:#666;padding:2rem 1rem}
+footer a{color:var(--main)}
+/* ===== 商業／傳媒倫理互動元件 ===== */
+.eth-tip{background:#fff8dc;border-left:4px solid #e0b000;padding:8px 10px;margin:8px 0;border-radius:4px}
+.eth-q{background:#fff;border-left:4px solid var(--main);padding:8px 10px;margin:8px 0;border-radius:4px}
+.eth-b{filter:blur(5px);cursor:pointer;transition:filter .2s;background:#f0f0f0;border-radius:3px}
+.eth-b.show{filter:none;background:#eaffea}
+.eth-tool{margin:8px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.eth-tool button,.eth-sort button,.eth-mc button{padding:5px 10px;border:1px solid #888;background:#fff;border-radius:5px;cursor:pointer;font-size:.95em}
+.eth-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.eth-card{border:1px solid var(--main);border-radius:8px;padding:12px;min-height:80px;cursor:pointer;background:#f4f8fc;display:flex;align-items:center;justify-content:center;text-align:center}
+.eth-card .k{display:none;font-size:.92em}
+.eth-card.flip{background:#fffbe8}
+.eth-card.flip .f{display:none}.eth-card.flip .k{display:block}
+.eth-card .f{font-weight:bold;font-size:1.1em}
+.eth-sort li{margin:8px 0}
+.eth-sort button{margin:3px 3px 0 0}
+.eth-mc{margin:10px 0;padding:6px 0;border-bottom:1px dashed #ccc}
+.eth-mc button{display:block;width:100%;text-align:left;margin:4px 0}
+button.ok{background:#c8f0c8!important;border-color:#2a8a2a!important}
+button.no{background:#f8c8c8!important;border-color:#a82a2a!important}
+.eth-exp{background:#f4f4f4;padding:6px;border-radius:4px;font-size:.93em}
+small{color:#555}
+@media print{nav,header,footer,.subnav,.filter,.eth-tool{display:none}section{display:block!important}.eth-b{filter:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="logo.png" alt="校徽" onerror="this.style.display='none'">
+  <h1 id="schoolTitle"></h1>
+  <p class="en" id="schoolEn"></p>
+  <p class="motto" id="schoolMotto"></p>
+</header>
+
+<nav id="nav">
+  <button data-t="home" class="active">🏠 主頁</button>
+  <button data-t="exam">📋 考試結構</button>
+  <button data-t="ethics">⚖️ 規範倫理學</button>
+  <button data-t="issues">🌍 個人及社會議題</button>
+  <button data-t="biz">💼 商業倫理</button>
+  <button data-t="media">📰 傳媒倫理</button>
+  <button data-t="religion">✝️ 基督教模組</button>
+  <button data-t="skills">🧠 答題技巧</button>
+  <button data-t="practice">✍️ 練習題庫</button>
+  <button data-t="quiz">🎯 測驗</button>
+  <button data-t="glossary">🔤 詞彙表</button>
+  <button data-t="plan">🗓️ 中六衝刺</button>
+</nav>
+
+<main>
+
+<!-- ===== 主頁 ===== -->
+<section id="home" class="show">
+  <div class="card"><h3>📖 本週金句</h3><div class="verse" id="weekVerse"></div></div>
+  <div class="grid">
+    <div class="card"><h3>⏳ 距離 DSE 倫理與宗教科</h3><div class="big" id="countdown">--</div><small id="examDateText"></small></div>
+    <div class="card"><h3>📂 本班 Google Classroom</h3><p>功課、筆記、校內試卷都在這裏（須用學校帳戶登入）。</p><a class="btn" id="classroomBtn" target="_blank">進入 Classroom</a></div>
+    <div class="card"><h3>✅ 我的衝刺進度</h3><div class="progress"><div id="homeBar"></div></div><p id="homeProg"></p></div>
+  </div>
+  <div class="card">
+    <h3>📚 單元導覽</h3>
+    <p><strong>卷一：</strong>
+      <button class="btn" onclick="go('ethics')">⚖️ 規範倫理學</button>
+      <button class="btn" onclick="go('issues')">🌍 個人及社會議題</button>
+      <button class="btn" onclick="go('biz')">💼 商業倫理</button>
+      <button class="btn" onclick="go('media')">📰 傳媒倫理</button></p>
+    <p><strong>卷二：</strong><button class="btn" onclick="go('religion')">✝️ 基督教模組</button></p>
+    <p><strong>溫習工具：</strong>
+      <button class="btn" onclick="go('skills')">🧠 答題技巧</button>
+      <button class="btn" onclick="go('practice')">✍️ 練習題庫</button>
+      <button class="btn" onclick="go('quiz')">🎯 測驗</button>
+      <button class="btn" onclick="go('glossary')">🔤 詞彙表</button></p>
+    <p class="tip">商業倫理和傳媒倫理分頁裏，模糊的文字是答案，<strong>點擊即可顯示</strong>；亦有閃卡、分類遊戲、選擇題和 DSE 練習題。</p>
+  </div>
+  <div class="card"><h3>📢 老師公告</h3><ul id="notices"></ul></div>
+  <div class="card">
+    <h3>👋 給中六同學的話</h3>
+    <p>倫理科沒有唯一的「正確立場」，考評的是<strong>論證質素</strong>。每次答題都做到：<strong>立場 → 理論 → 應用 → 反駁 → 回應 → 總結</strong>。</p>
+    <p class="tip">校訓「<strong>熱切求真</strong>」就是倫理科的精神：不人云亦云，用理由支持立場。「<strong>效基督、學捨己、榮神愛人</strong>」則是卷二基督教倫理的核心。詳見「基督教模組 → 校訓與信仰」。</p>
+  </div>
+</section>
+
+<!-- ===== 考試結構 ===== -->
+<section id="exam">
+  <div class="card">
+    <h3>公開考試結構</h3>
+    <table>
+      <tbody><tr><th>試卷</th><th>比重</th><th>時間</th><th>內容</th></tr>
+      <tr><td>卷一：倫理</td><td>50%</td><td>1 小時 45 分</td><td><strong>甲部　規範倫理學：</strong>短問題<br><strong>乙部　個人及社會議題：</strong>四題選答兩題（共 40 分）</td></tr>
+      <tr><td>卷二：宗教傳統</td><td>50%</td><td>1 小時 45 分</td><td><strong>本校應考：基督教模組</strong></td></tr>
+    </tbody></table>
+    <p class="warn">⚠️ 本科<strong>不設校本評核</strong>，成績 100% 來自公開試。<br>
+    甲部題數和分數、基督教模組的考場安排（例如可否攜帶聖經），請以<strong>應考年份</strong>的大綱及考評局公布為準：
+    <a href="https://www.hkeaa.edu.hk/tc/hkdse/assessment/subject_information/category_a_subjects/ers/" target="_blank">考評局倫理與宗教科頁面</a>。</p>
+  </div>
+  <div class="card">
+    <h3>⏱️ 卷一時間分配（105 分鐘）</h3>
+    <table>
+      <tbody><tr><th>階段</th><th>建議時間</th><th>做甚麼</th></tr>
+      <tr><td>開考</td><td>5 分鐘</td><td>看乙部四題，揀兩題最有把握的，寫下立場及理論</td></tr>
+      <tr><td>甲部</td><td>約 30 分鐘</td><td>短答題：定義準確、應用到題目情境</td></tr>
+      <tr><td>乙部</td><td>每題約 32 分鐘</td><td>先寫 2 分鐘大綱，再寫文章</td></tr>
+      <tr><td>完場前</td><td>5 分鐘</td><td>檢查有沒有漏答分題、立場前後是否一致</td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<!-- ===== 規範倫理學 ===== -->
+<section id="ethics">
+  <div class="card">
+    <h3>⚖️ 規範倫理學（卷一甲部）</h3>
+    <p>每個單元都有<strong>核心概念、應用、優點、批評、易錯點、考試提示</strong>。</p>
+    <div class="subnav" id="ethicsNav"></div>
+  </div>
+  <div id="ethicsBox"></div>
+</section>
+
+<!-- ===== 個人及社會議題 ===== -->
+<section id="issues">
+  <div class="card">
+    <h3>🌍 個人及社會議題（卷一乙部）</h3>
+    <p>每個議題都附<strong>三大理論 + 基督教觀點</strong>，卷一和卷二可以互相引用。商業倫理和傳媒倫理另有獨立分頁。</p>
+    <p class="warn">議題清單請按教育局《課程及評估指引》和本校 Classroom 筆記增刪。</p>
+    <div class="subnav" id="issueNav"></div>
+  </div>
+  <div id="issueBox"></div>
+</section>
+
+<!-- ===================== 商業倫理 ===================== -->
+<section id="biz">
+<div class="card">
+<h3>💼 商業倫理（國際版）</h3>
+<p>持份者、五類倫理問題、五大理論、CSR、可持續發展、5 個國際個案及補充。</p>
+<div class="eth-tool"><button class="reveal-all">顯示全部答案</button><button class="hide-all">隱藏全部答案</button></div>
+</div>
+
+<details open=""><summary>商業倫理的持份者</summary>
+<p><b>持份者</b>：任何受企業決策影響，或能影響企業的人或團體。</p>
+<table><tbody><tr><th>類別</th><th>持份者</th><th>主要關注</th></tr>
+<tr><td rowspan="7">主要持份者<br><small>（與企業有直接關係）</small></td><td>股東</td><td>盈利、股價、公司長遠發展</td></tr>
+<tr><td>僱員</td><td>薪酬、工時、職業安全、公平對待</td></tr>
+<tr><td>消費者</td><td>產品安全、價格合理、知情權、不被誤導</td></tr>
+<tr><td>供應商</td><td>準時付款、公平的交易條件</td></tr>
+<tr><td>社區</td><td>就業機會、不受污染或滋擾</td></tr>
+<tr><td>政府</td><td>企業守法、稅收、經濟發展</td></tr>
+<tr><td>環境</td><td>減少污染和資源消耗，同時代表未來世代的利益</td></tr>
+<tr><td rowspan="4">次要持份者<br><small>（間接受影響或能間接影響企業）</small></td><td>傳媒</td><td>報道和監察企業的行為</td></tr>
+<tr><td>競爭者</td><td>公平競爭</td></tr>
+<tr><td>研究員</td><td>取得真實資料，以研究和評論企業行為</td></tr>
+<tr><td>非政府組織</td><td>勞工權益、環保、消費者權益</td></tr></tbody></table>
+<p class="eth-tip">分析個案時，除了列出持份者，還要說明他們受到的影響是<b>正面還是負面</b>、<b>短期還是長期</b>。跨國企業的持份者往往分佈在不同國家，例如在甲國生產、在乙國銷售。</p>
+</details>
+
+<details><summary>五類常見倫理問題</summary>
+<table><tbody><tr><th>類型</th><th>意思</th><th>一般例子</th><th>國際案例</th></tr>
+<tr><td><b>賄賂</b></td><td>以金錢或利益不當地影響他人的決策或交易，違反公平和誠信</td><td>採購經理收取供應商回佣，再把訂單交給該供應商</td><td>德國西門子（Siemens）多年來向多國官員行賄以取得合約，2008 年向美國和德國當局支付合共約 16 億美元的罰款</td></tr>
+<tr><td><b>脅迫</b></td><td>以權勢、威脅或不當手段，迫使消費者或員工接受不情願的條款</td><td>扣留顧客的身份證件，迫他購買昂貴服務</td><td>部分工廠扣留外籍工人的護照，或以高昂的「中介費債務」綑綁工人，令他們無法離職，國際勞工組織把這類做法列為強迫勞動的指標</td></tr>
+<tr><td><b>欺騙</b></td><td>故意提供虛假或誤導資訊以獲利，例如虛假廣告、隱瞞重要資料</td><td>聲稱產品有某種功能，實際上沒有</td><td>福士汽車（Volkswagen）在柴油車安裝作弊軟件，令排放測試過關（2015 年揭發，見個案一）</td></tr>
+<tr><td><b>偷竊</b></td><td>未經許可取走他人的財物、資金或資料</td><td>員工偷看顧客輸入的密碼，再盜取存款</td><td>Cambridge Analytica 未經用戶同意，取得最多約 8,700 萬名 Facebook 用戶的個人資料作政治宣傳用途（2018 年揭發）</td></tr>
+<tr><td><b>歧視</b></td><td>基於性別、種族、年齡、學歷等特徵不公平地對待他人，違反平等機會原則</td><td>招聘時拒絕聘請孕婦</td><td>Amazon 試用的人工智能招聘系統被發現會給女性求職者較低評分，2018 年被報道後停用</td></tr></tbody></table>
+<p class="eth-tip"><b>合法不一定等於合乎倫理</b>：各國法律的標準不同，同一種做法在某些國家違法，在另一些國家可能合法，例如工時上限、最低工資、童工年齡、歧視法例涵蓋哪些特徵。跨國企業若在法律寬鬆的國家做本國禁止的事，可能沒有違法，但仍然違反倫理。</p>
+</details>
+
+<details><summary>五大倫理理論在商業的應用</summary>
+<table><tbody><tr><th>理論</th><th>核心主張</th><th>分析商業個案時問</th><th>局限</th></tr>
+<tr><td><b>效益主義</b>（後果論）</td><td>為最多人帶來最大整體福利的行為就是對的</td><td>計算所有持份者的短期和長期得失，總體利益是否大於傷害？</td><td>後果難以準確預計；可能為了多數人的利益而犧牲少數人的權益</td></tr>
+<tr><td><b>義務論</b>（責任／權利）</td><td>行為本身要符合道德原則和義務，不能只看結果</td><td>企業有沒有尊重員工的安全、消費者的知情權等權利？有沒有把人只當作賺錢工具？</td><td>原則之間互相衝突時難以比較和取捨</td></tr>
+<tr><td><b>社會契約論</b></td><td>企業是社會契約的一方：社會給予資源和合法地位，企業就要放棄部分自由、履行對社會的責任</td><td>企業有沒有違反它對社會的「契約」？應否受到制裁，甚至失去「企業公民」的資格？</td><td>契約是假設的，內容由誰決定？企業對社會的具體責任難以界定</td></tr>
+<tr><td><b>公義論</b>（分配正義）</td><td>重視公平和平等機會；在不平等的情況下，應採取有利於<b>最不利者</b>的措施（羅爾斯的觀點）</td><td>最弱勢的一方（例如基層工人、發展中國家的生產者）有沒有受到保護？利益和代價分配得公平嗎？</td><td>可能被批評為犧牲效率；企業是否有責任處理分配公義，存在爭議</td></tr>
+<tr><td><b>持份者理論</b></td><td>企業的決策要平衡所有受影響者的利益，而不只以股東為先；要與持份者溝通，並為後果承擔責任和作出補償</td><td>企業有沒有顧及股東以外的持份者？有沒有諮詢他們？出事後有沒有補償？</td><td>持份者之間的利益衝突時難以排先後；管理層要向誰問責變得不清楚</td></tr></tbody></table>
+<p class="eth-q"><b>對比觀點：股東至上論</b><br>經濟學家佛利民（Milton Friedman）認為，企業唯一的社會責任，就是在守法的前提下為股東增加利潤。持份者理論和社會契約論都反對這個看法。討論題可以用它作為反方論點。</p>
+<p class="tip">✝️ <b>連繫卷二</b>：管家職分（創世記 2:15）、「行公義，好憐憫」（彌迦書 6:8）、人有上帝的形像（創世記 1:27），都可用來批評只顧利潤、剝削工人的做法。</p>
+<h4>同一個個案，五個理論的寫法示範</h4>
+<p><b>個案</b>：某跨國企業在發展中國家設廠，為了節省成本，把未經處理的污水排入河流，附近村民的健康因而受到影響。</p>
+<ul><li><b>效益主義</b>：<span class="eth-b">節省成本只令股東在短期內得益；村民健康受損、河流被污染，影響的人更多、時間更長，公司日後亦可能被起訴和失去商譽。整體傷害大於利益，所以不應排污</span></li>
+<li><b>義務論</b>：<span class="eth-b">企業有不傷害他人、尊重村民健康權利的責任；即使處理污水會減少利潤，也必須履行這個責任</span></li>
+<li><b>社會契約論</b>：<span class="eth-b">當地社會容許企業使用土地、水源等資源，企業就有不傷害社會的責任；排污違反了這份契約，應受制裁</span></li>
+<li><b>公義論</b>：<span class="eth-b">受害的多是無力搬走的貧窮村民，污染的代價轉嫁到最弱勢的人身上，有違分配公義</span></li>
+<li><b>持份者理論</b>：<span class="eth-b">公司只顧股東利益，忽略了村民、環境、當地政府等持份者；應平衡各方利益，並賠償受影響的村民</span></li></ul>
+</details>
+
+<details><summary>市場類型與倫理風險</summary>
+<table><tbody><tr><th>市場類型</th><th>特徵</th><th>倫理風險</th></tr>
+<tr><td>完全競爭市場</td><td>有很多買家和賣家，價格由市場決定</td><td>理論上被操控的風險較低</td></tr>
+<tr><td>寡頭壟斷市場</td><td>少數廠商掌控供應，容易協調價格</td><td>容易出現串通定價、操控價格</td></tr>
+<tr><td>完全壟斷市場</td><td>只有一個供應者，消費者沒有選擇</td><td>價格剝削、濫用市場權力的風險高</td></tr></tbody></table>
+<p class="eth-tip"><b>國際例子</b><br>・<b>寡頭協調</b>：石油輸出國組織（OPEC）的成員國協調產量以影響國際油價，常被引用為少數供應者聯手左右價格的例子。<br>・<b>濫用市場支配地位</b>：2017 年，歐盟以 Google 利用搜尋引擎的支配地位、優先展示自家購物比價服務為理由，罰款 24.2 億歐元。<br>・<b>反壟斷法</b>：很多國家和地區都立法禁止合謀定價和濫用市場權力，例如美國 1890 年的《謝爾曼反托拉斯法》和歐盟競爭法。</p>
+</details>
+
+<details><summary>企業社會責任（CSR）四大範疇</summary>
+<table><tbody><tr><th>範疇</th><th>內容</th><th>性質</th><th>例子</th></tr>
+<tr><td>經濟責任</td><td>以合理價格提供產品和服務，保持長期盈利能力</td><td>必須做</td><td>穩健經營，讓員工有工作、股東有回報</td></tr>
+<tr><td>法律責任</td><td>遵守經營所在地的法律和規例</td><td>必須做</td><td>依法支付最低工資、按規定排放廢物</td></tr>
+<tr><td>倫理責任</td><td>符合社會的道德期望，尊重持份者的權益，即使法律沒有要求</td><td>社會期望做</td><td>不壓榨供應商、主動召回有問題的產品、在海外廠房採用不低於本國的安全標準</td></tr>
+<tr><td>慈惠責任</td><td>自願參與慈善、社區發展和文化活動</td><td>自願做</td><td>捐款、員工義工活動、資助藝術</td></tr></tbody></table>
+<p class="eth-tip"><b>考試提示</b><br>・評估企業時，要逐一檢查四個範疇有沒有做到，再提出改善建議。<br>・<b>慈惠不能抵銷不道德的行為</b>：公司一邊大額捐款，一邊剝削工人，仍然沒有履行倫理責任。<br>・留意<b>「漂綠」（greenwashing）</b>：企業誇大自己的環保表現作宣傳，本身就是一種欺騙。</p>
+</details>
+
+<details><summary>可持續發展與企業報告</summary>
+<ul><li><b>可持續發展</b>：既滿足當代人的需要，又不損害後代滿足其需要的能力（1987 年聯合國《布倫特蘭報告》的定義）。企業要兼顧<b>現在和未來</b>持份者的利益，不可為短期利潤犧牲下一代。</li>
+<li><b>聯合國可持續發展目標（SDGs）</b>：2015 年訂立的 17 個全球目標，例如消除貧窮、性別平等、體面工作、氣候行動，很多企業以此訂立自己的目標。</li>
+<li><b>聯合國全球契約（UN Global Compact）</b>：2000 年成立，邀請企業承諾遵守人權、勞工、環境和反貪污四方面的十項原則。</li>
+<li><b>可持續發展報告（ESG 報告）</b>：企業定期公開它在環境（Environmental）、社會（Social）和管治（Governance）方面的表現，接受公眾監察。常用的國際框架包括全球報告倡議組織（GRI）的標準，以及國際可持續發展準則理事會（ISSB）在 2023 年發表的準則。歐盟亦透過《企業可持續發展報告指令》（CSRD）要求大型企業披露這些資料。</li>
+<li><b>ISO 26000</b>：國際標準化組織在 2010 年發表的社會責任<b>指引</b>，供企業參考。它不是認證標準，企業不能憑它取得證書。</li>
+<li>越來越多大型企業發表 CSR 報告，成為社會審視企業的重要依據。但報告由企業自己撰寫，要留意內容是否屬實，有沒有「漂綠」。</li></ul>
+</details>
+
+<details><summary>個案分析六步流程</summary>
+<ol><li><b>辨識持份者</b>：誰受影響？影響是正面還是負面、短期還是長期？</li>
+<li><b>辨認倫理問題的類型</b>：屬於賄賂、脅迫、欺騙、偷竊，還是歧視？</li>
+<li><b>運用倫理理論評價</b>：效益主義計算總體效用；義務論檢視責任和權利；社會契約論看企業對社會的承諾；公義論關注弱勢；持份者理論強調平衡各方利益。</li>
+<li><b>評估 CSR 四大範疇</b>：經濟、法律、倫理、慈惠責任有沒有做到？</li>
+<li><b>分清法律與倫理</b>：合法不一定合乎倫理；跨國個案要留意各國法律標準不同。</li>
+<li><b>提出改善措施</b>：從政策、監管（包括國際合作）和企業內部機制三方面提出建議。</li></ol>
+</details>
+
+<details><summary>個案一：福士汽車排放造假（2015）</summary>
+<p>德國汽車製造商福士（Volkswagen）在全球約 1,100 萬輛柴油車上安裝作弊軟件。汽車在接受測試時會自動降低廢氣排放，但在真實路面行駛時，氮氧化物的排放量遠高於標準。事件在 2015 年由美國環境保護局揭發，福士其後要支付的罰款、賠償和回購費用超過 300 億歐元，行政總裁亦辭職。</p>
+<ul><li><b>持份者</b>：<span class="eth-b">車主（被誤導購買、車輛貶值）、受空氣污染影響的公眾、公司及股東、員工、各國監管機構、守規矩的競爭對手、環境</span></li>
+<li><b>倫理問題類型</b>：<span class="eth-b">欺騙：故意隱瞞產品的真實表現，以「環保柴油」作宣傳，同時屬於漂綠</span></li>
+<li><b>效益主義</b>：<span class="eth-b">公司在短期內節省研發成本、增加銷量，但大量消費者受騙，空氣污染損害公眾健康，公司最終損失數百億歐元，商譽受損，整體傷害遠大於利益</span></li>
+<li><b>義務論</b>：<span class="eth-b">違反誠實的責任，侵犯消費者的知情權；即使沒有被揭發，造假本身已經是錯的</span></li>
+<li><b>CSR</b>：<span class="eth-b">沒有履行法律責任和倫理責任；長遠也損害了經濟責任，因為巨額罰款和賠償反過來打擊公司的盈利</span></li>
+<li><b>改善措施</b>：<span class="eth-b">監管機構改用真實路面測試；公司建立獨立的合規部門和舉報人保護機制；管理層不應設定不切實際的技術和銷售目標</span></li></ul>
+</details>
+
+<details><summary>個案二：富國銀行虛開戶口（2016）</summary>
+<p>美國富國銀行（Wells Fargo）向前線員工設定非常進取的銷售指標，員工若達不到就可能被解僱。結果大批員工在客戶不知情的情況下，替他們開設了數以百萬計的銀行和信用卡戶口，部分客戶因此被收取費用。2016 年事件曝光，銀行被監管機構罰款 1.85 億美元，並解僱了約 5,300 名員工；2020 年再同意支付 30 億美元和解。</p>
+<ul><li><b>持份者</b>：<span class="eth-b">客戶（被收費、信貸紀錄受影響）、前線員工（承受銷售壓力，最後被解僱）、管理層、股東、監管機構</span></li>
+<li><b>倫理問題類型</b>：<span class="eth-b">欺騙和偷竊：未經同意替客戶開戶，盜用他們的個人資料；公司對員工亦帶有脅迫成分：不達標就失業</span></li>
+<li><b>義務論</b>：<span class="eth-b">開戶應建基於客戶自願同意；虛開戶口侵犯了客戶的自主權和私隱，即使銀行因此賺錢也是錯的</span></li>
+<li><b>公義論</b>：<span class="eth-b">受罰最重的是職位最低的前線員工，但訂立指標的高層卻較遲才被追究，責任分配不公平</span></li>
+<li><b>持份者理論</b>：<span class="eth-b">員工被不合理的制度推向不當行為；公司要為制度負責，不能只怪前線員工</span></li>
+<li><b>改善措施</b>：<span class="eth-b">取消不合理的銷售指標；改以客戶滿意度評核員工；建立保護舉報人的渠道；高層的薪酬要和合規表現掛鈎</span></li></ul>
+</details>
+
+<details><summary>個案三：零工經濟與「假自僱」（Uber）</summary>
+<p>網約車和外賣平台把司機和送遞員列為「自僱人士」，平台因此不用為他們提供最低工資、有薪假期和保險。但工作價格、派單和評分都由平台的演算法控制，司機不可以自己議價。2021 年，英國最高法院裁定 Uber 司機屬於「工人」（worker），有權享有最低工資和有薪假期。歐盟其後亦在 2024 年通過《平台工作指令》，加強對平台工人的保障。</p>
+<ul><li><b>持份者</b>：<span class="eth-b">司機和送遞員及其家人、平台公司及股東、乘客和顧客、傳統的士行業、各國政府、整體社會（日後的福利負擔）</span></li>
+<li><b>倫理問題類型</b>：<span class="eth-b">不公平對待；帶有欺騙成分（把受控制的工作關係包裝成自僱）；工人議價能力低，難以拒絕條件</span></li>
+<li><b>效益主義</b>：<span class="eth-b">支持方：消費者得到便宜方便的服務，很多人有彈性的工作機會。反對方：大量工人沒有保障，一旦受傷或年老便沒有依靠，成本轉嫁給社會</span></li>
+<li><b>義務論</b>：<span class="eth-b">平台實際上像僱主一樣控制工人，卻逃避僱主應盡的責任，侵犯工人的權益</span></li>
+<li><b>公義論</b>：<span class="eth-b">基層工人的議價能力最低，這種安排令最不利者的處境更差</span></li>
+<li><b>改善措施</b>：<span class="eth-b">按實際的控制程度界定工人身份；平台公開派單和收費的演算法原則；為工人提供工傷保險；各國立法保障平台工人</span></li></ul>
+</details>
+
+<details><summary>個案四：供應鏈倫理（血汗工廠）</summary>
+<p>某國際時裝品牌把生產外判給海外工廠。工廠以極低工資聘用工人，要他們長時間超時工作，又聘用童工，廠房安全也很差。2013 年，孟加拉一幢有多間製衣廠的大廈「拉納廣場」倒塌，造成超過一千一百人死亡，令各大品牌的供應鏈責任備受關注。</p>
+<ul><li><b>持份者</b>：<span class="eth-b">工人及童工、工廠東主、品牌及其股東、消費者、當地政府、關注勞工權益的非政府組織</span></li>
+<li><b>效益主義</b>：<span class="eth-b">消費者買到便宜貨，品牌賺到利潤；但工人的健康和生命、兒童受教育的機會都受到損害，傷害嚴重而且長遠</span></li>
+<li><b>義務論</b>：<span class="eth-b">無論在哪個國家，人都有尊嚴；使用童工、漠視工人安全，違反了尊重人的責任</span></li>
+<li><b>公義論</b>：<span class="eth-b">利潤集中在品牌手上，風險卻由最弱勢的工人承擔，分配並不公平</span></li>
+<li><b>合法與倫理</b>：<span class="eth-b">品牌可能沒有違反本國的法律，但仍然沒有盡到倫理責任</span></li>
+<li><b>改善措施</b>：<span class="eth-b">品牌定期審核供應商並公開供應商名單；付合理的價錢，讓工廠有能力改善待遇；支持公平貿易；消費者選購有道德認證的產品</span></li></ul>
+</details>
+
+<details><summary>個案五：企業管治醜聞（Enron 安然）</summary>
+<p>美國能源公司安然（Enron）多年來利用複雜的會計手法隱藏債務、虛報盈利，令股價維持高企。2001 年事件曝光後，公司破產，大批員工失業，退休儲蓄大幅蒸發。負責審計的會計師行安達信（Arthur Andersen）也因這事件倒閉。</p>
+<ul><li><b>持份者</b>：<span class="eth-b">投資者、僱員、核數師、監管機構、整個金融市場</span></li>
+<li><b>倫理問題類型</b>：<span class="eth-b">欺騙：會計造假，誤導投資者；企業管治失效：核數師沒有把好關，涉及利益衝突</span></li>
+<li><b>效益主義</b>：<span class="eth-b">少數高層在短期內獲利，但數以萬計的員工和投資者蒙受損失，整個市場的信心也受到打擊</span></li>
+<li><b>義務論／社會契約論</b>：<span class="eth-b">違反了誠實披露的責任；企業享有上市集資的權利，就有如實披露財務狀況的義務</span></li>
+<li><b>後續</b>：美國在 2002 年通過《沙賓法案》（Sarbanes-Oxley Act），加強上市公司財務披露和高層問責的要求。</li>
+<li><b>改善措施</b>：<span class="eth-b">設立獨立董事和獨立核數；保護舉報人；加強內部監控；政府加強監管</span></li></ul>
+</details>
+
+<details class="sup"><summary>📎 補充一：國際反貪、人權與舉報人</summary>
+<table><tbody><tr><th>項目</th><th>內容</th></tr>
+<tr><td>美國《海外反腐敗法》（FCPA，1977）</td><td>禁止企業向外國官員行賄以取得生意，是最早針對海外賄賂的法例之一（西門子案亦受此法處理）</td></tr>
+<tr><td>經合組織《反賄賂公約》（OECD，1997）</td><td>簽署國承諾把賄賂外國官員列為刑事罪行，令跨國企業不能以「當地慣例」為藉口</td></tr>
+<tr><td>英國《2010 年反賄賂法》</td><td>企業若未有足夠措施防止員工或代理人行賄，公司本身亦可能犯法</td></tr>
+<tr><td>聯合國《工商企業與人權指導原則》（2011）</td><td>三大支柱：國家有<b>保護</b>人權的責任；企業有<b>尊重</b>人權的責任；受害者應有<b>補救</b>途徑。企業要對整條供應鏈進行人權盡職審查</td></tr></tbody></table>
+<p><b>舉報人（whistleblower）</b>：揭發機構內部不當行為的人，例如安然的前副總裁沃特金斯（Sherron Watkins）曾向管理層警告會計問題。</p>
+<ul><li><b>倫理兩難</b>：<span class="eth-b">對僱主忠誠、保守商業機密 vs. 保護公眾利益、說出真相</span></li>
+<li><b>義務論</b>：<span class="eth-b">誠實和防止傷害他人的責任，比對僱主的忠誠更重要</span></li>
+<li><b>效益主義</b>：<span class="eth-b">及早揭發可避免更多人受害，但舉報人本人可能失業、被報復，要衡量得失</span></li>
+<li><b>企業應做</b>：<span class="eth-b">設立匿名舉報渠道，保證舉報人不會被報復，並由獨立部門跟進</span></li></ul>
+</details>
+
+<details class="sup"><summary>📎 補充二：人工智能與數據倫理</summary>
+<ul><li><b>演算法偏見</b>：人工智能用過去的數據學習，若數據本身帶有偏見，系統就會延續甚至放大歧視（例如 Amazon 招聘系統）。</li>
+<li><b>數據私隱</b>：企業收集大量用戶資料，若未經同意轉售或濫用，屬於偷竊和侵犯私隱（例如 Cambridge Analytica）。歐盟《通用數據保障條例》（GDPR，2018 年生效）要求企業取得用戶清楚同意，違規最高可罰全球年營業額的 4%。</li>
+<li><b>問責不清</b>：人工智能出錯時，責任屬於開發者、使用的企業，還是用戶？歐盟在 2024 年通過《人工智能法》，按風險高低分級規管人工智能。</li></ul>
+<ul><li><b>義務論分析</b>：<span class="eth-b">用戶有知情和同意的權利；不能把用戶只當作數據來源和賺錢工具</span></li>
+<li><b>公義論分析</b>：<span class="eth-b">偏見往往令女性、少數族裔等弱勢群體受害最深，企業應主動檢查和修正演算法</span></li></ul>
+</details>
+
+<details><summary>🃏 商業倫理閃卡（按卡片看定義）</summary>
+<div class="eth-tool"><button id="ethb-flipall">全部翻開</button><button id="ethb-flipnone">全部蓋上</button><button id="ethb-shuf">🔀 洗牌</button></div>
+<div class="eth-cards" id="ethb-cards"></div>
+</details>
+
+<details><summary>🗂️ 分類遊戲：屬於哪一類倫理問題？</summary>
+<ol class="eth-sort" id="ethb-sort"></ol>
+<div class="eth-tool"><button id="ethb-sortreset">重來</button><span id="ethb-sortres"></span></div>
+</details>
+
+<details><summary>✅ 商業倫理選擇題（10 題）</summary>
+<div id="ethb-mcq"></div>
+<div class="eth-tool"><button id="ethb-mcreset">重做</button><span id="ethb-mcres"></span></div>
+</details>
+
+<details><summary>✍️ 商業倫理 DSE 練習題（附答題要點）</summary>
+<div class="eth-q"><b>1.</b> 「企業只要守法，就已經盡了社會責任。」你同意嗎？試加以討論。<br>
+要點：<span class="eth-b">不同意為主。CSR 包括經濟、法律、倫理、慈惠四個範疇，守法只是其中一項。合法不等於合乎倫理：各國法律標準不同，跨國企業在勞工或環保法例寬鬆的國家生產，可能沒有違法，但仍然剝削工人（例如拉納廣場事件）；法律亦往往落後於科技發展（例如零工經濟、人工智能招聘）。反方：股東至上論認為企業守法賺錢就已足夠，倫理要求應由政府立法規定。結論：守法是最低要求，企業還應尊重持份者的權益</span></div>
+<div class="eth-q"><b>2.</b> 試以效益主義和持份者理論，評價國際品牌把生產外判到工資低廉、勞工保障薄弱的地區。<br>
+要點：<span class="eth-b">效益主義：支持方認為可為發展中國家製造就業、降低售價，令更多人受惠；反對方認為工人的健康和生命受損（例如拉納廣場事件），傷害嚴重。持份者理論：品牌不能只顧股東和消費者，也要顧及供應鏈上的工人和當地社區。建議：審核供應商、支付合理價格、公開供應鏈資料</span></div>
+<div class="eth-q"><b>3.</b> 寡頭壟斷和完全壟斷市場有甚麼倫理風險？政府應否規管？<br>
+要點：<span class="eth-b">風險：串通定價、價格剝削、濫用市場權力，消費者沒有選擇（例如 OPEC 協調產量影響油價；歐盟在 2017 年罰款 Google，因它濫用搜尋市場的支配地位）。公義論：低收入人士受害最深，政府應保護最不利者。社會契約論：企業取得經營權，就有不剝削社會的責任。規管：各地有反壟斷法；但過度規管也可能打擊投資和創新意欲。跨國科技企業橫跨多國，單一政府難以規管，需要國際合作</span></div>
+<div class="eth-q"><b>4.</b> 企業應否為了未來世代的利益而犧牲短期利潤？試加以討論。<br>
+要點：<span class="eth-b">應該：可持續發展要求兼顧現在和未來的持份者；氣候變化等環境破壞往往無法挽回；長遠來說有助企業建立商譽、減低風險。保留意見：未來的後果難以預計；企業也有對現有股東和員工的經濟責任。結論：可以參考聯合國可持續發展目標，透過 ESG 報告訂立具體目標，逐步平衡兩者，同時要防止「漂綠」（例如福士汽車宣傳「環保柴油」）</span></div>
+<div class="eth-q"><b>5.</b> 員工發現公司做假帳，應否向外舉報？試以兩個倫理理論分析。<br>
+要點：<span class="eth-b">義務論：誠實和防止他人受害的責任高於對僱主的忠誠，應舉報。效益主義：及早揭發可保障投資者和員工（安然事件的教訓），但要衡量舉報人自身的代價；應先循內部渠道，無效才向外舉報。企業和政府應立法保護舉報人</span></div>
+</details>
+</section>
+
+<!-- ===================== 傳媒倫理 ===================== -->
+<section id="media">
+<div class="card">
+<h3>📰 傳媒倫理（國際版）</h3>
+<p>傳媒角色、新聞守則、公眾利益 vs. 公眾好奇、規管模式、數碼挑戰、5 個國際個案。</p>
+<div class="eth-tool"><button class="reveal-all">顯示全部答案</button><button class="hide-all">隱藏全部答案</button></div>
+</div>
+
+<details open=""><summary>傳媒的角色與持份者</summary>
+<table><tbody><tr><th>角色</th><th>內容</th></tr>
+<tr><td>提供資訊</td><td>如實報道社會上發生的事，讓公眾作出知情的決定</td></tr>
+<tr><td>監察權力（「第四權」）</td><td>在立法、行政、司法以外監察政府和大企業，揭發濫權和不公</td></tr>
+<tr><td>教育與討論平台</td><td>解釋複雜議題，讓不同意見交流</td></tr>
+<tr><td>娛樂</td><td>提供娛樂內容，但不應以犧牲他人尊嚴為代價</td></tr></tbody></table>
+<table><tbody><tr><th>持份者</th><th>主要關注</th></tr>
+<tr><td>公眾／受眾</td><td>知情權、得到準確和持平的資訊</td></tr>
+<tr><td>被報道者及其家人</td><td>私隱、名譽、尊嚴、不受騷擾</td></tr>
+<tr><td>記者和編輯</td><td>新聞自由、專業操守、人身安全、工作壓力</td></tr>
+<tr><td>傳媒機構及其股東</td><td>銷量、收視、點擊率、盈利</td></tr>
+<tr><td>廣告商</td><td>品牌形象，有時會向傳媒施壓</td></tr>
+<tr><td>政府和監管機構</td><td>社會秩序、國家安全，但也可能干預新聞自由</td></tr>
+<tr><td>社交媒體平台</td><td>用戶參與度、廣告收入、內容審核的責任</td></tr></tbody></table>
+<p class="eth-tip">傳媒倫理最常見的張力：<b>新聞自由／公眾知情權</b> vs. <b>個人私隱和尊嚴</b>；<b>商業利益（銷量、點擊率）</b> vs. <b>專業操守</b>。</p>
+<p class="tip">✝️ <b>連繫卷二及校訓</b>：「熱切求真」、「你們必曉得真理」（約翰福音 8:32）、「用愛心說誠實話」（以弗所書 4:15），可以用來討論傳媒既要說真話，也要減少傷害。</p>
+</details>
+
+<details><summary>國際新聞倫理守則</summary>
+<p><b>美國職業記者協會（SPJ）倫理守則</b>的四大原則：</p>
+<table><tbody><tr><th>原則</th><th>意思</th></tr>
+<tr><td>追尋真相並報道</td><td>準確、公正、全面；核實資料；分清事實和評論</td></tr>
+<tr><td>減少傷害</td><td>尊重被報道者，特別是兒童、受害者等弱勢人士；考慮報道對當事人的影響</td></tr>
+<tr><td>獨立行事</td><td>避免利益衝突；不收受可能影響報道的禮物或招待；不讓廣告商左右內容</td></tr>
+<tr><td>問責與透明</td><td>承認錯誤並及時更正；向公眾解釋編採決定</td></tr></tbody></table>
+<p>國際記者聯會（IFJ）在 2019 年通過《全球記者倫理憲章》，同樣強調尊重事實、不歪曲、保護消息來源、不歧視和避免利益衝突。</p>
+</details>
+
+<details><summary>六類常見傳媒倫理問題</summary>
+<table><tbody><tr><th>類型</th><th>意思</th><th>國際案例</th></tr>
+<tr><td><b>侵犯私隱</b></td><td>在沒有公眾利益的情況下，披露或偷取他人的私人資料和生活</td><td>英國《世界新聞報》入侵多人手機留言信箱，包括被謀殺少女的手機（2011 年揭發，見個案一）</td></tr>
+<tr><td><b>失實報道／虛假資訊</b></td><td>捏造、未經核實或歪曲事實</td><td>《紐約時報》記者 Jayson Blair 捏造和抄襲多篇報道，2003 年辭職，報社刊登長篇更正（見個案三）</td></tr>
+<tr><td><b>煽情主義</b></td><td>以誇張、血腥、色情的內容和標題吸引受眾，犧牲準確和尊嚴</td><td>「點擊誘餌」（clickbait）標題；大篇幅刊登災難中的遇難者照片</td></tr>
+<tr><td><b>利益衝突</b></td><td>報道受廣告商、老闆或記者個人利益影響，失去獨立性</td><td>記者收受企業招待後寫正面報道；因怕失去廣告而淡化大客戶的負面新聞</td></tr>
+<tr><td><b>欺騙性採訪手法</b></td><td>以偽造文件、冒認身份等不誠實手段取得新聞</td><td>BBC 記者 Martin Bashir 以偽造的銀行文件取得 1995 年戴安娜王妃的專訪，2021 年的獨立調查證實此事，BBC 公開道歉</td></tr>
+<tr><td><b>仇恨言論與散播傷害</b></td><td>煽動對某族群的仇恨或暴力</td><td>聯合國調查人員在 2018 年指出，社交媒體在緬甸散播針對羅興亞人的仇恨言論上起了重要作用；Facebook 同年承認做得不足（見個案四）</td></tr></tbody></table>
+</details>
+
+<details><summary>公眾利益 vs. 公眾好奇</summary>
+<table><tbody><tr><th></th><th>公眾利益（public interest）</th><th>公眾好奇（interesting to the public）</th></tr>
+<tr><td>意思</td><td>與社會整體福祉有關，公眾有正當需要知道</td><td>公眾想知道，但與社會福祉無關</td></tr>
+<tr><td>例子</td><td>揭發官員貪污、企業造假、公共安全隱患</td><td>名人的戀情、私人生活、外表</td></tr>
+<tr><td>能否侵犯私隱</td><td>在必要和合乎比例的情況下，可能有理據</td><td>一般沒有理據</td></tr></tbody></table>
+<p class="eth-tip"><b>判斷時可以問</b>：①報道是否揭發罪行、嚴重不當行為或公共安全問題？②有沒有其他較少侵犯私隱的方法？③侵犯私隱的程度與公眾得益是否合乎比例？④當事人是公眾人物嗎？他的公職與報道內容有沒有關係？</p>
+<p class="eth-q"><b>經典例子：五角大樓文件（1971）</b><br>《紐約時報》和《華盛頓郵報》刊登美國政府有關越戰的機密文件，美國最高法院裁定政府不能事先禁止刊登。這常被用作「公眾利益壓倒政府保密」的例子。</p>
+</details>
+
+<details><summary>五大倫理理論在傳媒的應用</summary>
+<table><tbody><tr><th>理論</th><th>分析傳媒個案時問</th></tr>
+<tr><td><b>效益主義</b></td><td>報道為社會帶來的得益（揭發不公、公眾知情）是否大於對當事人造成的傷害？長遠會否損害公眾對傳媒的信任？</td></tr>
+<tr><td><b>義務論</b></td><td>記者有沒有履行誠實、不傷害他人、尊重私隱的責任？有沒有把當事人只當作提高銷量的工具？</td></tr>
+<tr><td><b>社會契約論</b></td><td>社會給予傳媒新聞自由和監察權力，傳媒就有負責任報道、不濫用這份權力的義務</td></tr>
+<tr><td><b>公義論</b></td><td>受害者家屬、兒童、少數族裔等弱勢群體有沒有被保護，還是被污名化？</td></tr>
+<tr><td><b>持份者理論</b></td><td>傳媒有沒有平衡受眾、被報道者、廣告商、股東等各方的利益，而不只追求點擊率？</td></tr></tbody></table>
+</details>
+
+<details><summary>傳媒規管的模式</summary>
+<table><tbody><tr><th>模式</th><th>內容</th><th>國際例子</th><th>優點／缺點</th></tr>
+<tr><td>政府立法</td><td>以法律規定私隱、誹謗、內容標準</td><td>歐盟《通用數據保障條例》（GDPR，2018）；歐盟《數碼服務法》（DSA，2024 年全面適用），要求大型平台處理非法內容和評估風險</td><td>有法律約束力；但可能被濫用來打壓新聞自由</td></tr>
+<tr><td>業界自我規管</td><td>業界自行訂立守則、處理投訴</td><td>英國在竊聽醜聞後成立獨立新聞標準組織（IPSO，2014）；多國設有報業評議會</td><td>保障新聞自由；但被批評「自己監管自己」，欠缺阻嚇力</td></tr>
+<tr><td>平台自我規管</td><td>社交平台訂立社群守則、審核內容</td><td>Meta 在 2020 年成立「監察委員會」（Oversight Board）審理內容爭議</td><td>反應較快；但標準不透明，平台有商業利益</td></tr>
+<tr><td>公民與受眾</td><td>提升媒體素養，核實資訊來源</td><td>多國把媒體素養納入學校課程；獨立事實查核機構</td><td>從根本減少假資訊的影響；但需要時間</td></tr></tbody></table>
+</details>
+
+<details><summary>數碼時代的新挑戰</summary>
+<ul><li><b>假新聞與虛假資訊</b>：在社交媒體上傳播比真相更快，可影響選舉和公共衞生。</li>
+<li><b>同溫層／過濾氣泡</b>：演算法只推送用戶喜歡的內容，令觀點越來越單一和極化。</li>
+<li><b>深偽（deepfake）</b>：用人工智能偽造某人的影像或聲音，可用於詐騙、抹黑或製作色情內容。</li>
+<li><b>被遺忘權</b>：2014 年歐洲法院在 Google Spain 案裁定，個人可要求搜尋引擎刪除過時或不相關的個人資料連結；GDPR 其後把「刪除權」寫入法例。爭議點：保障私隱 vs. 公眾知情權和言論自由。</li>
+<li><b>公民記者</b>：人人都可以用手機報道，但未必受專業守則約束，核實和問責更困難。</li></ul>
+</details>
+
+<details><summary>個案一：英國《世界新聞報》電話竊聽醜聞（2011）</summary>
+<p>英國小報《世界新聞報》（News of the World）多年來僱用私家偵探入侵名人、政客，甚至罪案受害者的手機留言信箱以取得獨家新聞。2011 年揭發報社曾入侵 2002 年被謀殺少女 Milly Dowler 的手機，引起公憤。這份有 168 年歷史的報紙在同年 7 月停刊，多人被檢控，英國政府亦委任法官進行「列維森調查」（Leveson Inquiry），檢討英國報業的文化和操守。</p>
+<ul><li><b>持份者</b>：<span class="eth-b">受害者及其家屬、名人和政客、報社員工、報社東主及股東、讀者、警方、整個英國報業</span></li>
+<li><b>倫理問題類型</b>：<span class="eth-b">侵犯私隱（及違法取得資料）；為了銷量追求獨家新聞，屬煽情主義</span></li>
+<li><b>效益主義</b>：<span class="eth-b">報社短期內增加銷量，但受害家屬承受巨大痛苦，公眾對報業失去信任，報社最終停刊，整體傷害遠大於利益</span></li>
+<li><b>義務論</b>：<span class="eth-b">尊重私隱和不傷害他人是記者的責任；入侵受害者的手機把悲劇當作賺錢工具，本身就是錯的</span></li>
+<li><b>公眾利益測試</b>：<span class="eth-b">大部分被竊聽的內容只滿足公眾好奇，沒有公眾利益可言</span></li>
+<li><b>改善措施</b>：<span class="eth-b">加強獨立的報業監管；報社設立內部合規和道德審查；嚴懲非法取得資料的行為</span></li></ul>
+</details>
+
+<details><summary>個案二：戴安娜王妃與狗仔隊（1997）</summary>
+<p>1997 年 8 月，英國戴安娜王妃在巴黎乘車時被一群狗仔隊攝影師追逐，汽車在隧道內撞毀，她和同車的人身亡。英國在 2008 年的死因研訊裁定，死因是司機嚴重疏忽駕駛（他當時醉酒）以及追逐車輛的行為。事件令狗仔隊文化和偷拍名人照片的市場備受批評。</p>
+<ul><li><b>持份者</b>：<span class="eth-b">戴安娜及其家人（包括兩名兒子）、攝影師、購買照片的傳媒、讀者、公眾</span></li>
+<li><b>倫理問題</b>：<span class="eth-b">侵犯私隱、騷擾；名人的私人生活屬公眾好奇而非公眾利益</span></li>
+<li><b>義務論</b>：<span class="eth-b">公眾人物仍然有私隱和人身安全的權利；把人當作「賺錢照片」的工具，違反尊重人的責任</span></li>
+<li><b>持份者理論</b>：<span class="eth-b">不只是攝影師有責任，出高價購買偷拍照片的傳媒和愛看的讀者，也共同製造了這個市場</span></li>
+<li><b>改善措施</b>：<span class="eth-b">傳媒拒絕刊登以騷擾手段取得的照片；立法限制追逐和騷擾；受眾拒絕消費這類內容</span></li></ul>
+</details>
+
+<details><summary>個案三：《紐約時報》Jayson Blair 造假事件（2003）</summary>
+<p>《紐約時報》年輕記者 Jayson Blair 被揭發在數十篇報道中捏造引述、場景，並抄襲其他報章，甚至聲稱到過現場採訪，其實人在紐約。2003 年他辭職，報社刊登長篇調查和更正，總編輯和執行總編輯其後亦辭職。</p>
+<ul><li><b>倫理問題類型</b>：<span class="eth-b">失實報道、欺騙讀者、抄襲</span></li>
+<li><b>義務論</b>：<span class="eth-b">記者最基本的責任是追尋真相並報道；捏造內容違反誠實責任，侵犯讀者的知情權</span></li>
+<li><b>社會契約論</b>：<span class="eth-b">公眾信任傳媒，傳媒才有影響力；造假破壞了這份信任</span></li>
+<li><b>值得肯定之處</b>：<span class="eth-b">報社主動公開調查並更正，符合 SPJ「問責與透明」的原則</span></li>
+<li><b>改善措施</b>：<span class="eth-b">加強編輯核實和事實查核制度；設立讀者投訴和更正機制；不以產量和速度作為唯一評核標準</span></li></ul>
+</details>
+
+<details><summary>個案四：社交媒體與緬甸仇恨言論（2017–2018）</summary>
+<p>在緬甸，Facebook 是很多人接觸資訊的主要途徑。2017 年羅興亞人危機前後，平台上出現大量針對羅興亞穆斯林的仇恨言論和假消息。聯合國調查人員在 2018 年指出社交媒體在其中起了重要作用；Facebook 在同年委託的獨立報告承認，平台未有做足措施防止被用作煽動暴力。</p>
+<ul><li><b>持份者</b>：<span class="eth-b">羅興亞人、緬甸用戶、平台公司及股東、緬甸政府和軍方、國際社會、人權組織</span></li>
+<li><b>倫理問題類型</b>：<span class="eth-b">散播仇恨言論和虛假資訊；平台未盡內容審核的責任</span></li>
+<li><b>效益主義</b>：<span class="eth-b">平台帶來溝通便利和廣告收入，但仇恨言論助長暴力，造成大量傷亡和流離失所，傷害極大</span></li>
+<li><b>公義論</b>：<span class="eth-b">受害的是沒有公民身份、最弱勢的少數族群；平台在當地缺乏懂當地語言的審核員，最不利者得不到保護</span></li>
+<li><b>爭議</b>：<span class="eth-b">平台只是「中立的工具」，還是要像出版商一樣為內容負責？過度刪除內容又可能損害言論自由</span></li>
+<li><b>改善措施</b>：<span class="eth-b">增加懂當地語言的審核人員；在高風險地區進行人權影響評估；調整演算法，不讓煽動性內容優先擴散</span></li></ul>
+</details>
+
+<details><summary>個案五：應否刊登難民男童艾倫·庫迪的照片（2015）</summary>
+<p>2015 年 9 月，三歲敘利亞難民男童艾倫·庫迪（Alan Kurdi）的遺體被沖上土耳其海灘，照片傳遍全球。很多傳媒選擇在頭版刊登，促使歐洲多國政府和公眾更關注難民危機；但也有人批評刊登兒童遺體照片侵犯死者尊嚴。</p>
+<ul><li><b>支持刊登（效益主義）</b>：<span class="eth-b">照片喚起國際關注，推動捐款和政策討論，可能拯救更多難民，社會得益大</span></li>
+<li><b>反對刊登（義務論）</b>：<span class="eth-b">死者和家人有尊嚴，兒童遺體不應被當作喚起情緒的工具；未得家屬同意</span></li>
+<li><b>平衡做法</b>：<span class="eth-b">考慮公眾利益是否重大；選擇較不血腥的角度；加上警告；尊重家屬意願；避免重複使用作煽情用途</span></li></ul>
+</details>
+
+<details><summary>🃏 傳媒倫理閃卡</summary>
+<div class="eth-tool"><button id="ethm-flipall">全部翻開</button><button id="ethm-flipnone">全部蓋上</button><button id="ethm-shuf">🔀 洗牌</button></div>
+<div class="eth-cards" id="ethm-cards"></div>
+</details>
+
+<details><summary>🗂️ 分類遊戲：屬於哪一類傳媒倫理問題？</summary>
+<ol class="eth-sort" id="ethm-sort"></ol>
+<div class="eth-tool"><button id="ethm-sortreset">重來</button><span id="ethm-sortres"></span></div>
+</details>
+
+<details><summary>✅ 傳媒倫理選擇題（8 題）</summary>
+<div id="ethm-mcq"></div>
+<div class="eth-tool"><button id="ethm-mcreset">重做</button><span id="ethm-mcres"></span></div>
+</details>
+
+<details><summary>✍️ 傳媒倫理 DSE 練習題（附答題要點）</summary>
+<div class="eth-q"><b>1.</b> 「只要內容是真實的，傳媒就有權報道。」你同意嗎？試加以討論。<br>
+要點：<span class="eth-b">不同意為主。真實只是必要條件，還要考慮公眾利益和減少傷害。區分公眾利益和公眾好奇：名人私生活（戴安娜與狗仔隊）即使真實，也未必有報道的理據。義務論：當事人的私隱和尊嚴是權利。反方：新聞自由和知情權重要，五角大樓文件顯示真相有時要壓倒保密。結論：真實、公眾利益、合乎比例三者都要考慮</span></div>
+<div class="eth-q"><b>2.</b> 試以效益主義和義務論，評價記者以隱藏身份或偽造文件的方式採訪。<br>
+要點：<span class="eth-b">效益主義：如果是揭發嚴重罪行而沒有其他方法，社會得益可能大於欺騙的代價；但若只為娛樂新聞，則沒有理據，長遠更損害公眾對傳媒的信任。義務論：欺騙本身違反誠實責任，Bashir 以偽造文件取得專訪是明顯例子，即使專訪轟動也不能令手段變得正當。結論：只應在重大公眾利益、別無他法時作最後手段，並由編輯層審批</span></div>
+<div class="eth-q"><b>3.</b> 社交媒體平台應否為用戶發佈的虛假資訊和仇恨言論負責？<br>
+要點：<span class="eth-b">應該：平台以演算法決定甚麼內容被擴散，並從中賺取廣告收入；緬甸事件顯示仇恨言論可助長暴力。社會契約論和持份者理論：平台享有龐大影響力，就要承擔相應責任。保留：平台過度刪除可能損害言論自由，由私人公司決定真假也有問題。規管：歐盟《數碼服務法》要求大型平台評估和減低風險；配合事實查核和媒體素養教育</span></div>
+<div class="eth-q"><b>4.</b> 傳媒應否刊登戰爭或災難中遇難者的照片？試加以討論。<br>
+要點：<span class="eth-b">支持：喚起關注、推動救援和政策改變（艾倫·庫迪照片）。反對：侵犯死者和家屬的尊嚴，可能淪為煽情、令受眾麻木。公義論：受害者多為弱勢，應特別保護。平衡：考慮公眾利益是否重大、處理手法、家屬意願、加上警告</span></div>
+</details>
+</section>
+
+<!-- ===== 基督教模組 ===== -->
+<section id="religion">
+  <div class="card">
+    <h3>✝️ 卷二：基督教模組</h3>
+    <p class="warn">單元劃分方便溫習，請按本校教學次序和考評局應考年份的課程範圍核對。</p>
+    <div class="subnav" id="christNav"></div>
+  </div>
+  <div id="christBox"></div>
+</section>
+
+<!-- ===== 答題技巧 ===== -->
+<section id="skills">
+  <div class="card">
+    <h3>🔑 指令字：題目要你做甚麼？</h3>
+    <table>
+      <tbody><tr><th>指令字</th><th>要求</th><th>常見失分</th></tr>
+      <tr><td>解釋</td><td>說明「是甚麼」和「為甚麼」，要有因果</td><td>只寫定義，沒有解釋原因</td></tr>
+      <tr><td>描述</td><td>準確說出特徵或內容</td><td>寫成評論，離題</td></tr>
+      <tr><td>分析</td><td>拆開成不同部分，指出它們之間的關係</td><td>逐點列出，沒有連繫</td></tr>
+      <tr><td>比較</td><td>同一準則下說出異同</td><td>兩邊分開寫，沒有對照</td></tr>
+      <tr><td>評論／評價</td><td>衡量優劣，最後作出判斷</td><td>沒有結論，或只講一面</td></tr>
+      <tr><td>討論</td><td>正反兩方都要論證，再表明立場</td><td>只講自己一方</td></tr>
+      <tr><td>你是否同意</td><td>清楚表明程度（完全、大致、部分）</td><td>立場模糊、前後矛盾</td></tr>
+    </tbody></table>
+  </div>
+  <div class="card">
+    <h3>📝 甲部短答題結構</h3>
+    <ol><li><strong>定義</strong>：用一句準確說出概念</li><li><strong>解釋</strong>：為甚麼這樣主張</li><li><strong>應用</strong>：扣緊題目情境</li><li><strong>（如題目要求）評價</strong>：指出一個局限</li></ol>
+    <div class="err">❌ 常見錯誤：背了一大段理論，卻完全沒有提題目的情境。</div>
+  </div>
+  <div class="card">
+    <h3>📄 乙部論述題結構</h3>
+    <table>
+      <tbody><tr><th>段落</th><th>內容</th></tr>
+      <tr><td>引言</td><td>界定關鍵詞、點出道德爭議、<strong>表明立場</strong></td></tr>
+      <tr><td>論點一</td><td>理論 A：理論 → 應用 → 例子</td></tr>
+      <tr><td>論點二</td><td>理論 B，或另一角度（權利、德性、基督教倫理）</td></tr>
+      <tr><td>反方論點</td><td>公平地陳述最強的反對理由</td></tr>
+      <tr><td>回應</td><td>為何反方不足以推翻你的立場</td></tr>
+      <tr><td>結論</td><td>重申立場，可提出條件或建議</td></tr>
+    </tbody></table>
+    <p class="tip">商業倫理和傳媒倫理個案可以用「個案分析六步流程」（見商業倫理分頁）：持份者 → 問題類型 → 理論 → CSR → 法律與倫理 → 改善措施。</p>
+  </div>
+  <div class="card">
+    <h3>✝️ 卷二基督教題答題公式</h3>
+    <ol>
+      <li><strong>陳述</strong>：準確說出教義、經文或事件（寫明出處，例如「路加福音 10:25–37」）</li>
+      <li><strong>解釋</strong>：說明它的神學意義（這反映上帝怎樣的屬性？人應怎樣回應？）</li>
+      <li><strong>應用</strong>：連繫題目情境或現代香港社會</li>
+      <li><strong>評價</strong>：實踐上的困難，以及教會內不同的詮釋</li>
+    </ol>
+    <div class="err">❌ 只抄經文、不解釋，沒有分數。<br>❌ 寫成講道或見證，沒有分析。<br>❌ 把一個宗派的看法說成「所有基督徒都認為」。</div>
+  </div>
+  <div class="card">
+    <h3>🧩 句式庫</h3>
+    <div class="tip">「從行為效益主義角度，此行為會帶來……的後果，令……的快樂／痛苦增加，因此是道德上（不）正確的。」</div>
+    <div class="tip">「若把格律『……』普遍化，便會出現……的矛盾，因此違反定言令式。」</div>
+    <div class="tip">「此做法只把……當作手段，沒有尊重其作為理性存在者的尊嚴。」</div>
+    <div class="tip">「有德性的人會……，因為這是介乎……（不足）與……（過度）之間的中庸。」</div>
+    <div class="tip">「根據創世記 1:27，人按上帝的形像被造，因此……的生命具有不可剝奪的尊嚴。」</div>
+    <div class="tip">「耶穌在……中教導……，表明基督徒的愛（agape）不以對方的身份或回報為條件。」</div>
+    <div class="tip">「此報道只滿足公眾好奇，並無公眾利益可言，因此侵犯……的私隱缺乏理據。」</div>
+    <div class="tip">「企業雖然沒有違法，但未有履行倫理責任，因為……。」</div>
+    <div class="tip">「誠然，反對者會指出……；然而，本人認為……，因為……。」</div>
+  </div>
+  <div class="card">
+    <h3>📊 自評表（本校自訂，非考評局評分準則）</h3>
+    <table>
+      <tbody><tr><th>項目</th><th>做到了嗎？</th></tr>
+      <tr><td>開首清楚表明立場</td><td>□</td></tr>
+      <tr><td>最少運用兩個理論或原則，而且定義準確</td><td>□</td></tr>
+      <tr><td>每個論點都應用到題目情境</td><td>□</td></tr>
+      <tr><td>有具體例子（香港或時事）</td><td>□</td></tr>
+      <tr><td>經文有出處，而且有解釋（卷二）</td><td>□</td></tr>
+      <tr><td>有反方論點，而且有回應</td><td>□</td></tr>
+      <tr><td>立場前後一致，有結論</td><td>□</td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<!-- ===== 練習題庫 ===== -->
+<section id="practice">
+  <div class="card">
+    <h3>✍️ 練習題庫（本校原創，非考評局試題）</h3>
+    <p>先限時作答，再打開「答題框架」對照。框架只列出得分方向，<strong>並非唯一答案</strong>。商業倫理和傳媒倫理的練習題在各自分頁的最底部。</p>
+    <div class="filter" id="pFilter"></div>
+  </div>
+  <div id="pBox"></div>
+</section>
+
+<!-- ===== 測驗 ===== -->
+<section id="quiz">
+  <div class="card">
+    <h3>🎯 概念測驗</h3>
+    <p id="score">得分：0 / 0</p>
+    <button class="btn" onclick="renderQuiz()">🔄 重新開始</button>
+  </div>
+  <div id="quizBox"></div>
+</section>
+
+<!-- ===== 詞彙表 ===== -->
+<section id="glossary">
+  <div class="card">
+    <h3>🔤 中英詞彙表</h3>
+    <input type="search" id="gSearch" placeholder="輸入中文或英文搜尋，例如：效益、Kant、恩典、agape、CSR">
+    <table id="gTable"></table>
+  </div>
+</section>
+
+<!-- ===== 中六衝刺 ===== -->
+<section id="plan">
+  <div class="card">
+    <h3>🗓️ 中六衝刺時間表（老師可修改）</h3>
+    <table>
+      <tbody><tr><th>時期</th><th>重點</th></tr>
+      <tr><td>9 月至 10 月</td><td>規範倫理學總溫習；每個理論寫一頁「概念 + 批評」筆記</td></tr>
+      <tr><td>11 月至 12 月</td><td>乙部議題（包括商業倫理、傳媒倫理）：整理「理論 + 基督教觀點 × 議題」矩陣表；每兩週一篇限時論述</td></tr>
+      <tr><td>1 月</td><td>基督教模組總溫習：經文庫背誦及解釋；校內模擬試</td></tr>
+      <tr><td>2 月至 3 月</td><td>整份試卷限時練習；按模擬試批改改善弱項</td></tr>
+      <tr><td>考試前兩週</td><td>不再學新內容；溫詞彙表、句式庫、易錯點、經文庫</td></tr>
+    </tbody></table>
+  </div>
+  <div class="card">
+    <h3>✅ 我的自評清單（進度只儲存在你的瀏覽器）</h3>
+    <div class="progress"><div id="planBar"></div></div><p id="planProg"></p>
+    <div id="checklist"></div>
+  </div>
+  <div class="card">
+    <h3>📚 歷屆試題完成紀錄</h3>
+    <p class="warn">歷屆試題及評卷參考屬<strong>考評局版權</strong>，請使用學校提供的副本（見本班 Classroom）或透過考評局官方途徑購買。</p>
+    <table id="paperTable"><tbody><tr><th>年份</th><th>卷一</th><th>卷二（基督教）</th></tr></tbody></table>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span id="footSchool"></span> 倫理與宗教科 · 練習題為本校原創教材<br>
+  <a id="schoolSite" target="_blank">學校網站</a> · 考試資料以香港考試及評核局最新公布為準
+</footer>
+
+<script>
+/* =========================================================
+   ⚙️ 學校設定：老師只需修改這一部分
+   ========================================================= */
+const SCHOOL = {
+  name: "金巴崙長老會耀道中學",
+  nameEn: "Cumberland Presbyterian Church Yao Dao Secondary School",
+  motto: "尚卓越　鍊剛毅　熱切求真　效基督　學捨己　榮神愛人",   // ⚠️ 請按學校手冊核實
+  website: "https://www.cpcydss.edu.hk/",
+  classroom: "https://classroom.google.com/c/NzEwMjAyODQ5NTUy",
+  verse: "聽命勝於獻祭，順從勝於公羊的脂油。——撒母耳記上 15:22",
+  examDate: "2027-04-20",   // ⚠️ 請按考評局公布的考試時間表修改
+  notices: [
+    ["中六","【日期】校內模擬試卷一，請帶備文具。"],
+    ["中六","本週練習：題庫第 7 題（限時 32 分鐘），星期五前上載 Classroom。"],
+    ["新增","商業倫理及傳媒倫理分頁已上載，附閃卡、分類遊戲、選擇題及 DSE 練習題。"]
+  ]
+};
+
+/* ===== 規範倫理學單元 ===== */
+const ETHICS = [
+ {id:"nature",title:"1. 道德的本質",core:"道德關乎行為的對錯與品格的好壞，並以理由而非個人喜好作判斷。",
+  concepts:[["道德 vs 非道德規範","Moral vs non-moral norms","禮儀、法律、習俗不一定等於道德；合法未必合乎道德"],
+   ["道德原則","Moral principles","普遍適用的基本準則，例如仁慈、避免傷害、尊重自主、忠誠"],
+   ["道德規則","Moral rules","具體的行為約束（例如「不可抄功課」），由原則引申出來"],
+   ["道德判斷","Moral judgement","對行為或品格作出評價，須有理由支持"],
+   ["善 vs 對","The good vs the right","「善」指值得追求的價值或結果；「對」指應該做的行為"]],
+  apply:"「不可說謊」是道德規則，背後的原則是尊重他人和避免傷害。若說真話會造成嚴重傷害，原則之間便可能衝突。",
+  pros:["分清道德與法律、禮儀，答題時概念更清晰"],cons:["原則之間可能衝突，需要理論協助取捨"],
+  mistakes:["把「違法」等同「不道德」","把原則與規則混為一談"],
+  tip:"短答題常考「道德原則與道德規則的分別」，要附例子。十誡中的「不可偷盜」可作規則的例子，背後的原則是尊重他人。「合法不一定合乎道德」亦可用商業倫理的跨國企業個案說明（見商業倫理分頁）。"},
+ {id:"util",title:"2. 效益主義",core:"「善先於對」：行為的對錯取決於後果，能帶來最大多數人最大幸福的行為就是對的。",
+  concepts:[["最大幸福原則","Greatest Happiness Principle","對的行為能為最多人帶來最大快樂"],
+   ["邊沁：快樂計算","Bentham: Hedonic Calculus","強度、持久性、確定性、遠近性、繁殖性、純粹性、範圍"],
+   ["彌爾：快樂有高下","Mill: Higher / Lower Pleasures","「做不滿足的蘇格拉底，好過做滿足的傻子」"],
+   ["行為效益主義","Act Utilitarianism","逐次計算每一個行為的後果"],
+   ["規則效益主義","Rule Utilitarianism","遵守「普遍遵守時效益最大」的規則"],
+   ["不偏私","Impartiality","每個人的快樂同等重要"]],
+  apply:"政府把資源投放在預防疫苗而非昂貴的罕見病藥物：行為效益主義會支持，因為受惠人數多；但必須考慮罕見病病人的權利。",
+  pros:["重視實際後果，切合公共政策討論","不偏私","提供可操作的決策方法"],
+  cons:["可能犧牲少數人的權利（例如「殺一救五」）","後果難以準確預計","快樂難以量化","忽略動機和承諾"],
+  mistakes:["寫成「多數人話事」，忽略「快樂總量」","沒有區分行為效益主義和規則效益主義","以為只計自己的快樂（那是倫理利己主義）"],
+  tip:"基督教的批評角度：人按上帝形像被造，生命價值不能用快樂總量計算，所以不能為了多數人而犧牲無辜者。"},
+ {id:"kant",title:"3. 義務論（康德）",core:"「對先於善」：行為的對錯在於行為本身是否合乎道德法則，不在於後果。",
+  concepts:[["善意志","Good Will","唯一無條件的善：出於義務而行的意志"],
+   ["出於義務 vs 合乎義務","From duty vs In accordance with duty","商人誠實只為生意好，屬「合乎義務」，沒有道德價值"],
+   ["格律","Maxim","行為背後的個人行動原則"],
+   ["假言令式","Hypothetical Imperative","「若想要 X，就應做 Y」，有條件"],
+   ["定言令式（普遍法則）","Universal Law","只按你同時願意它成為普遍法則的格律而行"],
+   ["定言令式（人是目的）","Formula of Humanity","永遠把人當作目的，不可只當作手段"],
+   ["完全／不完全義務","Perfect / Imperfect Duties","完全：不可作假承諾；不完全：發展才能、幫助他人"],
+   ["自律","Autonomy","道德法則由理性自己訂立"]],
+  apply:"為了取得面試機會而虛報成績：格律「為利益可以說謊」若普遍化，「誠信」便失去意義，出現矛盾；也把面試官只當作手段。",
+  pros:["保障人的尊嚴和權利","重視動機","原則清晰、一致"],
+  cons:["義務衝突時難以取捨（例如向殺手說謊救朋友）","忽略後果，可能過於僵化","忽視情感的道德角色"],
+  mistakes:["把「不可只當作手段」寫成「不可當作手段」，漏了「只」字","把假言令式當作道德命令","只寫「不能普遍化」，沒有說明矛盾在哪裏"],
+  tip:"本週金句「聽命勝於獻祭」（撒母耳記上 15:22）可以用來對照「出於義務」和「合乎義務」：兩者都重視內在動機，不只看外在行為。但要指出分別：康德的依據是理性自律，聖經的依據是順服上帝（他律）。"},
+ {id:"virtue",title:"4. 德性倫理學（亞里士多德）",core:"重點不是「我應做甚麼」，而是「我應成為怎樣的人」。",
+  concepts:[["幸福（美好人生）","Eudaimonia","人生的最終目的：活得好、實現人的潛能"],
+   ["德性","Virtue (Arete)","穩定的良好品格特質"],
+   ["中庸之道","Golden Mean","例如勇敢介乎懦弱與魯莽之間"],
+   ["實踐智慧","Practical Wisdom (Phronesis)","在具體情境中判斷何為恰當的能力"],
+   ["習慣培養","Habituation","「行勇敢的事而成為勇敢的人」"],
+   ["道德典範","Moral Exemplar","學習有德者的行為"]],
+  apply:"朋友問你他的作品好不好：有德性的人既不殘忍直說，也不一味奉承，而是誠懇、體貼地給意見。",
+  pros:["重視整全人格和道德成長","切合教育及日常生活","承認情感和情境"],
+  cons:["難以給出具體行動指引","不同文化對德性定義不同","德性之間可能衝突"],
+  mistakes:["把「中庸」理解為數學上的一半或「和稀泥」","只列德性名稱，沒有說明在情境中如何表現"],
+  tip:"校訓「鍊剛毅」中的「鍊」字，正是德性倫理學的「習慣培養」：德性要經過鍛鍊才會形成。基督教的「效法基督」也可以看成以耶穌為道德典範；加拉太書 5:22–23 的「聖靈的果子」則可以和德性清單對照。"},
+ {id:"dct",title:"5. 神命論",core:"一個行為之所以是對的，因為它是上帝所命令的。這是基督教倫理的一種理論進路。",
+  concepts:[["神命論","Divine Command Theory","道德的對錯以上帝的命令為根據"],
+   ["他律","Heteronomy","道德法則來自自身以外（與康德的自律相對）"],
+   ["游敘弗倫困境","Euthyphro Dilemma","某行為是對的，是因為上帝命令它；還是因為它本身是對的，所以上帝命令它？"],
+   ["回應：上帝的本性","Appeal to God's nature","上帝的命令出於祂良善的本性，既非任意，也不在上帝之外另有標準"],
+   ["自然律","Natural Law (Aquinas)","阿奎那：上帝把道德律刻在人的理性和本性中"]],
+  apply:"「不可殺人」（出埃及記 20:13）：神命論認為殺人錯，因為上帝禁止；自然律論者會補充說，保存生命本身合乎人性的善。",
+  pros:["為道德提供客觀而穩定的基礎","解釋道德的約束力從何而來","切合信徒的道德生活"],
+  cons:["游敘弗倫困境：道德會否變得任意？","不同宗教對上帝的命令理解不同","不能說服沒有信仰的人","經文詮釋有爭議"],
+  mistakes:["以為所有基督徒倫理學家都只採用神命論（其實也有自然律、德性等進路）","把游敘弗倫困境寫成只是「反對宗教」，沒有寫出兩個選項各自的問題"],
+  tip:"卷一比較理論時，可以把神命論和康德的自律對照，展示更高層次的分析。"},
+ {id:"conflict",title:"6. 價值衝突與權利",core:"不同的德性、價值和權利可能互相衝突，需要理性地權衡。",
+  concepts:[["價值衝突","Conflict of values","例如誠實與同情：是否向末期病人說出真相"],
+   ["道德兩難","Moral dilemma","任何選擇都會違反某些道德要求"],
+   ["人權","Human rights","每個人因為是人而享有的權利"],
+   ["消極／積極權利","Negative / Positive rights","不受干預（言論自由）／獲得提供（教育、醫療）"],
+   ["權利與義務","Rights & duties","某人有權利，代表他人有相應的義務"]],
+  apply:"醫生面對末期病人：誠實與同情衝突。可以用尊重自主（病人有權知情）配合德性（以關懷的方式說出真相）來調和。以弗所書 4:15「用愛心說誠實話」正好表達這種調和。",
+  pros:["連繫現實社會議題","以權利回應效益主義「犧牲少數」的問題"],
+  cons:["權利之間亦會衝突","權利的來源和範圍有爭議"],
+  mistakes:["只說「有權利」，沒有說明是誰的權利、誰有相應義務"],
+  tip:"處理兩難題時，先指出衝突的是哪兩項價值，再說明你如何排序及理由。傳媒倫理的「新聞自由 vs. 私隱」、商業倫理的「忠誠 vs. 舉報」都是好例子。"},
+ {id:"compare",title:"7. 理論比較",core:"同一議題用不同理論分析，可能得出不同結論。這正是論述題的得分位。",
+  concepts:[["焦點","Focus","效益：後果／康德：行為及動機／德性：品格／神命論：上帝的命令"],
+   ["核心問題","Key question","效益：最大幸福？／康德：能否普遍化、有沒有尊重人？／德性：有德者會怎樣做？／神命論：上帝怎樣吩咐？"],
+   ["對少數人","Minorities","效益：可能被犧牲／康德：尊嚴不可侵犯／德性：視乎公正、仁愛／基督教：人有上帝的形像"],
+   ["批評關鍵詞","Criticisms","效益：犧牲少數／康德：僵化／德性：缺乏指引／神命論：游敘弗倫困境"]],
+  apply:"「殺一救五」：效益主義傾向殺一救五；康德反對把一人只當作手段；德性倫理學會問公正、仁慈的人會怎樣做；基督教則重視無辜生命的神聖性。",
+  pros:["整合多個理論，展示批判思考"],cons:["要避免寫成幾段平行的背誦"],
+  mistakes:["每個理論各寫一段，最後沒有比較和判斷"],
+  tip:"高分答案會說明「為何某理論在此議題上較具說服力」。"}
+];
+
+/* ===== 個人及社會議題（含基督教觀點） ===== */
+const ISSUES = [
+ {t:"安樂死",q:["病人有沒有「死亡的權利」？","主動與被動安樂死在道德上有分別嗎？","會否形成「滑坡效應」？"],
+  u:"減輕病人痛苦、減少家人負擔；但也要計算被濫用、削弱醫患信任的長遠後果。",
+  k:"為逃避痛苦而結束生命，是把自己只當作手段，違反完全義務；但亦有論者以「自主」支持。",
+  v:"醫護人員的仁慈與誠實；家人的關愛。紓緩治療是否更能體現德性？",
+  c:"生命神聖：生命屬上帝（創世記 1:27；出埃及記 20:13）。主流教會反對主動安樂死，但不要求以一切手段延長生命，並支持紓緩治療。雙重效果原則：為止痛而用藥，即使可能縮短生命，亦可接受。",
+  hk:"香港不容許主動安樂死。2024 年立法規管維持生命治療的預作決定（預設醫療指示）。"},
+ {t:"墮胎及生殖科技",q:["胎兒何時具有道德地位？","婦女自主權與胎兒生命權如何取捨？","揀選胚胎特徵是否可以接受？"],
+  u:"比較母親、家庭、胎兒及社會各方的後果。",
+  k:"若胎兒被視為人，墮胎就是把胎兒只當作手段；但也要尊重婦女的自主。",
+  v:"責任感、對生命的尊重、同情處於困境的婦女。",
+  c:"詩篇 139:13–16 被引用來說明生命從母腹開始已被上帝看顧。教會普遍重視胎兒生命，但對危及母親生命等特殊情況，看法不完全一致。教會亦強調要以愛心支援懷孕婦女，不只是作道德判斷。",
+  hk:"請按課堂筆記核實香港有關終止妊娠的法律細節。"},
+ {t:"人工智能與科技倫理",q:["人工智能出錯，誰應負責？","以人工智能監控是否侵犯私隱？","用人工智能寫功課，算不算不誠實？"],
+  u:"效率和便利，與失業、偏見、私隱風險的權衡。",
+  k:"把用戶數據當作牟利工具，是把人只當作手段；不經同意收集數據，違反自主。",
+  v:"學習上的誠實和勤奮：依賴人工智能會否令人失去培養德性的機會？",
+  c:"只有人有上帝的形像，科技應服務人，而不是取代人或貶低人的尊嚴。誠實（箴言 12:22）；管家職分：恩賜和工具都要負責任地使用。",
+  hk:"結合校園情境：學校的人工智能使用守則；校訓「熱切求真」。國際例子見商業倫理「補充二：人工智能與數據倫理」及傳媒倫理「數碼時代的新挑戰」。"},
+ {t:"環境倫理與動物",q:["只有人類才有道德地位嗎？","這一代對下一代有沒有環境責任？","動物實驗是否可以接受？"],
+  u:"辛格把能否感受痛苦作為考慮標準，動物的痛苦也要計算在內。",
+  k:"對動物沒有直接義務，但殘忍對待動物會損害人的品格（間接義務）。",
+  v:"節制、對自然的敬畏、對後代的責任感。",
+  c:"管家職分：上帝把人放在伊甸園「修理看守」（創世記 2:15）。「管理」（創世記 1:28）不等於任意剝削；「地和其中所充滿的都屬耶和華」（詩篇 24:1）。",
+  hk:"垃圾徵費爭議、郊野公園保育、流浪動物政策。企業的環境責任見商業倫理「可持續發展與企業報告」。"},
+ {t:"性、婚姻與家庭",q:["婚前性行為、同居是否合乎道德？","婚姻的意義是甚麼？","子女對父母有甚麼義務？"],
+  u:"對雙方、家庭及社會的幸福和傷害。",
+  k:"性關係中是否尊重對方為目的，是否得到真正同意？",
+  v:"忠誠、節制、責任感。",
+  c:"婚姻是上帝設立的盟約：「二人成為一體」（創世記 2:24；馬太福音 19:4–6）；「當孝敬父母」（出埃及記 20:12）；「父母不要惹兒女的氣」（以弗所書 6:4）。家庭關係要互相盡責。",
+  hk:"香港離婚率、家庭照顧者壓力、跨代貧窮。"},
+ {t:"社會公義與貧富",q:["社會應否幫助貧窮人？幫到甚麼程度？","富人有沒有捐助的道德義務？","最低工資是否公義？"],
+  u:"財富的邊際效益遞減：把資源轉移給窮人，可提升總體幸福。",
+  k:"幫助他人是不完全義務；尊重每個人的尊嚴，包括基本生活所需。",
+  v:"慷慨、公正、同情。",
+  c:"「行公義，好憐憫，存謙卑的心，與你的神同行」（彌迦書 6:8）；「這些弟兄中一個最小的」（馬太福音 25:31–46）；「信心沒有行為是死的」（雅各書 2:17）。",
+  hk:"劏房問題、長者貧窮、最低工資檢討；學校及教會的社會服務。羅爾斯公義論的應用見商業倫理分頁。"}
+];
+
+/* ===== 基督教模組單元 ===== */
+const CHRIST = [
+ {id:"belief",title:"1. 核心信仰",
+  rows:[["上帝","God","創造主、全能、全知、聖潔、慈愛"],
+   ["三位一體","Trinity","一位上帝，三個位格：聖父、聖子、聖靈"],
+   ["創造","Creation","上帝從無中創造萬有，並稱為「甚好」（創世記 1）"],
+   ["上帝的形像","Imago Dei","人按上帝形像被造（創世記 1:27），因此人人有尊嚴"],
+   ["罪","Sin","人背離上帝，關係破裂（創世記 3；羅馬書 3:23）"],
+   ["道成肉身","Incarnation","上帝藉耶穌成為人（約翰福音 1:14）"],
+   ["恩典","Grace","上帝白白賜予的愛，不是靠人的努力賺取（以弗所書 2:8–9）"],
+   ["救贖","Redemption","藉耶穌的死與復活，人與上帝和好"],
+   ["立約","Covenant","上帝與人建立的關係承諾：挪亞、亞伯拉罕、摩西、新約"],
+   ["聖靈","Holy Spirit","上帝的同在，更新信徒生命（加拉太書 5:22–23）"],
+   ["教會","Church","信徒的群體；長老會以長老治會為特色"]],
+  tip:"答「恩典」題時，要指出恩典和道德行為的關係：基督徒行善是對恩典的回應，不是賺取救恩的手段（以弗所書 2:10）。"},
+ {id:"jesus",title:"2. 耶穌生平與教導",
+  rows:[["天國","Kingdom of God","耶穌教導的核心：上帝的統治臨在（馬可福音 1:15）"],
+   ["登山寶訓","Sermon on the Mount","馬太福音 5–7：八福、愛仇敵、主禱文、金律"],
+   ["八福","Beatitudes","「虛心的人有福了……」（馬太福音 5:3–12）；顛覆世俗價值"],
+   ["金律","Golden Rule","「你們願意人怎樣待你們，你們也要怎樣待人」（馬太福音 7:12）"],
+   ["大誡命","Great Commandment","愛上帝、愛人如己（馬太福音 22:37–39）"],
+   ["比喻","Parables","好撒瑪利亞人、浪子、迷羊等，揭示上帝國的價值"],
+   ["神蹟","Miracles","醫病、趕鬼，顯明天國臨在及對邊緣人的關懷"],
+   ["接納邊緣人","Table fellowship","與稅吏、罪人同席（路加福音 15:1–2；19:1–10 撒該）"],
+   ["十字架","Crucifixion","捨己的愛的最高表現"],
+   ["復活","Resurrection","戰勝死亡，是基督教盼望的根據（哥林多前書 15）"]],
+  tip:"比喻題的步驟：先說內容，再說聽眾背景（例如撒瑪利亞人與猶太人的敵對），然後說明信息，最後應用到現代。"},
+ {id:"cethics",title:"3. 基督教倫理",
+  rows:[["十誡","Ten Commandments","出埃及記 20：前四條關乎人與上帝，後六條關乎人與人"],
+   ["聖愛","Agape","無條件、捨己的愛（哥林多前書 13；約翰福音 15:13）"],
+   ["生命神聖","Sanctity of Life","生命屬上帝，人不可任意奪取"],
+   ["管家職分","Stewardship","人受託管理上帝的創造（創世記 2:15）"],
+   ["公義與憐憫","Justice & Mercy","彌迦書 6:8；關顧孤兒寡婦、寄居者"],
+   ["處境倫理","Situation Ethics (Fletcher)","弗萊徹：在具體處境中，以「愛」為唯一絕對原則"],
+   ["自然律","Natural Law (Aquinas)","阿奎那：道德律可以藉理性從人性中認識"],
+   ["雙重效果原則","Doctrine of Double Effect","行為本身是好的，並且只意圖好的效果，壞的效果只是被預見，才可接受"],
+   ["良心","Conscience","上帝賦予的道德意識（羅馬書 2:15）"],
+   ["信與行","Faith & Works","「信心沒有行為是死的」（雅各書 2:17）"]],
+  tip:"處境倫理是寫卷一和卷二都可以用的好材料：它介乎律法主義和放任主義之間，但要指出批評，例如「愛」的標準過於主觀。"},
+ {id:"cross",title:"4. 基督教倫理與哲學理論對照",
+  rows:[["效益主義","Utilitarianism","相似：關心他人的福祉。分別：基督教不容許為多數人而犧牲無辜者"],
+   ["康德","Kant","相似：重視動機和人的尊嚴（上帝的形像 vs 理性存在者）。分別：他律（上帝）vs 自律（理性）"],
+   ["德性倫理學","Virtue Ethics","相似：重視品格；效法基督近似學習道德典範。聖靈的果子可作德性清單"],
+   ["神命論","Divine Command Theory","基督教倫理的進路之一，須回應游敘弗倫困境"],
+   ["處境倫理","Situation Ethics","以 agape 作後果判斷的標準，帶有後果主義色彩"]],
+  tip:"卷一乙部若加入一段基督教觀點，再和世俗理論比較，可以顯示多角度思考。但卷一考的是倫理分析，不要寫成傳福音。"},
+ {id:"verses",title:"5. 經文庫（必背）",
+  rows:[["創世記 1:27","人的尊嚴","神照著自己的形像造人"],
+   ["創世記 2:15","管家職分","使他修理看守"],
+   ["出埃及記 20:1–17","十誡","道德規則的經典例子"],
+   ["撒母耳記上 15:22","順服與動機","聽命勝於獻祭（本校網站金句）"],
+   ["彌迦書 6:8","公義與憐憫","行公義，好憐憫，存謙卑的心"],
+   ["馬太福音 5:43–44","愛仇敵","要愛你們的仇敵"],
+   ["馬太福音 7:12","金律","你們願意人怎樣待你們，你們也要怎樣待人"],
+   ["馬太福音 22:37–39","大誡命","愛主你的神……愛人如己"],
+   ["馬太福音 25:31–46","關顧弱勢","作在我這弟兄中一個最小的身上，就是作在我身上了"],
+   ["路加福音 10:25–37","好撒瑪利亞人","誰是我的鄰舍？"],
+   ["約翰福音 8:32","真理","你們必曉得真理，真理必叫你們得以自由（熱切求真）"],
+   ["約翰福音 15:13","捨己","人為朋友捨命，人的愛心沒有比這個大的（學捨己）"],
+   ["哥林多前書 10:31","榮神","無論做甚麼，都要為榮耀神而行（榮神愛人）"],
+   ["哥林多前書 13:4–7","聖愛","愛是恆久忍耐，又有恩慈"],
+   ["加拉太書 5:22–23","聖靈的果子","仁愛、喜樂、和平、忍耐、恩慈、良善、信實、溫柔、節制"],
+   ["以弗所書 4:15","說真話","用愛心說誠實話"],
+   ["腓立比書 2:5–8","虛己","基督虛己，存心順服以至於死（效基督）"],
+   ["雅各書 2:17","信與行","信心若沒有行為就是死的"]],
+  tip:"引用經文時記得寫出處，並用一句話解釋它和題目的關係。請按考評局當年的規定，確認經文須背誦到甚麼程度。"},
+ {id:"motto",title:"6. 校訓與信仰",
+  rows:[["尚卓越","Striving for Excellence","德性倫理學：實現人的潛能（eudaimonia）；歌羅西書 3:23「無論做甚麼，都要從心裏做」"],
+   ["鍊剛毅","Fortitude","剛毅是德性，靠鍛鍊養成（習慣培養）；介乎懦弱與魯莽之間"],
+   ["熱切求真","Veracity","康德：說謊不能普遍化；約翰福音 8:32；倫理科追求有理據的判斷"],
+   ["效基督","Christlikeness","以耶穌為道德典範；腓立比書 2:5"],
+   ["學捨己","Self-sacrifice","聖愛（agape）；約翰福音 15:13；與倫理利己主義對照"],
+   ["榮神愛人","Glorifying God & Loving Others","大誡命：愛上帝、愛人如己（馬太福音 22:37–39）"]],
+  tip:"練習：「捨己」與康德的「對自己的義務」（例如不可毀滅自己）有沒有衝突？這是一道很好的論述題練習（見練習題庫第 13 題）。"}
+];
+
+/* ===== 練習題庫（原創） ===== */
+const PRACTICE = [
+ {p:"卷一",type:"短答",q:"試以一個例子，說明道德原則與道德規則的分別。",
+  f:["定義：原則普遍適用；規則是具體的行為約束","例子：原則「避免傷害」引申出規則「不可欺凌同學」","說明兩者的關係：規則由原則引申"]},
+ {p:"卷一",type:"短答",q:"試解釋行為效益主義與規則效益主義的分別，並以「交通燈」為例說明。",
+  f:["行為：深夜無車，衝紅燈效益可能更大","規則：普遍遵守交通燈的效益最大","規則效益主義較能保持秩序和信任"]},
+ {p:"卷一",type:"短答",q:"試以康德的定言令式，評論「為了令朋友開心而說謊」。",
+  f:["格律：為令人開心可以說謊","普遍化：無人再相信讚美，出現矛盾","人是目的：操控朋友的認知","批評：過於僵化"]},
+ {p:"卷一",type:"短答",q:"試以亞里士多德的中庸之道，說明「剛毅」（勇敢）這種德性。",
+  f:["中庸：介乎不足與過度之間","剛毅介乎懦弱與魯莽之間","應用：面對欺凌時適當介入或求助","要靠實踐智慧和習慣培養（「鍊」）"]},
+ {p:"卷一",type:"短答",q:"試解釋游敘弗倫困境，並指出它對神命論構成甚麼挑戰。",
+  f:["兩個選項：因上帝命令而對 vs 因它本身對，所以上帝命令","第一個選項：道德變得任意","第二個選項：道德標準獨立於上帝","回應：善出於上帝的本性"]},
+ {p:"卷一",type:"短答",q:"醫生應否向末期病人說出真相？試指出當中涉及的價值衝突。",
+  f:["誠實或尊重自主 vs 同情或避免傷害","兩者為何不能同時完全滿足","調和：以關懷的方式、按病人意願逐步說明（以弗所書 4:15）"]},
+ {p:"卷一",type:"論述",q:"「人工智能能夠幫助學生學習，因此學校應容許學生用人工智能完成功課。」你是否同意？試以最少兩種倫理理論討論。",
+  f:["立場：例如部分同意，須設界限","效益主義：效率 vs 長遠削弱學習","康德：冒認作品屬欺騙","德性倫理學：勤奮、誠實的培養","反方回應，以及結論（例如透明申報使用情況）"]},
+ {p:"卷一",type:"論述",q:"「為了減少堆填區負擔，政府應強制市民垃圾分類及徵費。」試從倫理角度討論。",
+  f:["效益主義：環境效益 vs 基層負擔","權利：自主 vs 下一代的環境權","德性：節制、公民責任","公義：配套措施","結論"]},
+ {p:"卷一",type:"論述",q:"「安樂死尊重病人自主，社會應予以合法化。」你是否同意？",
+  f:["界定主動與被動安樂死","效益主義：減輕痛苦 vs 滑坡效應","康德：自主 vs 不可毀滅自己的義務","德性與基督教觀點：生命神聖、紓緩治療","香港背景：預設醫療指示","結論"]},
+ {p:"卷二",type:"基督教",q:"試以「好撒瑪利亞人」的比喻（路加福音 10:25–37），討論基督徒應如何對待社會上被排斥的群體。",
+  f:["背景：撒瑪利亞人與猶太人的敵對；律法師問「誰是我的鄰舍」","耶穌把問題轉為「誰作了鄰舍」","愛人如己、恩典沒有界限","香港應用：少數族裔、劏房戶、露宿者","評價：實踐上的困難"]},
+ {p:"卷二",type:"基督教",q:"試解釋「人按上帝的形像被造」（創世記 1:27），並說明這教義對人權觀念的影響。",
+  f:["解釋：人有理性、道德、與上帝建立關係的能力","推論：人人平等、有尊嚴","應用：反對歧視、保障弱勢者","評價：詮釋上的分歧，以及與世俗人權論的異同"]},
+ {p:"卷二",type:"基督教",q:"試以登山寶訓中「愛仇敵」的教導（馬太福音 5:43–48），評論它在現代社會是否可行。",
+  f:["內容：舊約背景、耶穌的新詮釋","意義：agape 不以回報為條件；效法天父","可行性：寬恕與和解的例子","困難：與社會公義、懲罰制度的張力","結論：愛仇敵不等於縱容不義"]},
+ {p:"卷二",type:"基督教",q:"「學捨己」是本校校訓之一。試以耶穌的生平和教導解釋「捨己」的意義，並評論捨己會否與自我照顧產生衝突。",
+  f:["經文：腓立比書 2:5–8；約翰福音 15:13；馬可福音 8:34","意義：以 agape 回應上帝的愛","與「愛人如己」的關係：前提是承認自己也有價值","對照：康德對自己的義務；亞里士多德的中庸（捨己不等於自毀）","結論"]},
+ {p:"卷二",type:"基督教",q:"試比較處境倫理與以十誡為本的律法進路，並評論哪一種較能指導基督徒面對道德兩難。",
+  f:["處境倫理：弗萊徹，以 agape 為唯一絕對原則","律法進路：十誡等規則具有客觀約束力","比較：彈性 vs 穩定；主觀 vs 客觀","例子：說謊救人","結論與理由"]}
+];
+
+/* ===== 測驗 ===== */
+const QUIZ = [
+ {q:"「善先於對」的理論是：",o:["康德義務論","效益主義","德性倫理學"],a:1,e:"效益主義以後果的好壞決定行為的對錯。"},
+ {q:"「逐次計算每個行為的後果」是：",o:["行為效益主義","規則效益主義","倫理利己主義"],a:0,e:"規則效益主義看規則被普遍遵守時的後果。"},
+ {q:"邊沁的快樂計算不包括哪一項？",o:["強度","持久性","高下品質"],a:2,e:"快樂有高下之分是彌爾的主張。"},
+ {q:"商人誠實只因為對生意有利，按康德的看法這是：",o:["出於義務","合乎義務","違反義務"],a:1,e:"行為合乎義務，但動機不是義務，所以沒有道德價值。"},
+ {q:"康德認為人應：",o:["永遠不可當作手段","不可只當作手段，而應同時當作目的","以最大幸福為目的"],a:1,e:"留意「只」字。"},
+ {q:"「不可作假承諾」屬於：",o:["完全義務","不完全義務","假言令式"],a:0,e:"完全義務沒有例外。"},
+ {q:"勇敢（剛毅）介乎懦弱與：",o:["謹慎","魯莽","冷漠"],a:1,e:"中庸之道：介乎不足與過度之間。"},
+ {q:"Phronesis 的意思是：",o:["幸福","實踐智慧","德性"],a:1,e:"即在具體情境中作恰當判斷的能力。"},
+ {q:"游敘弗倫困境主要用來挑戰：",o:["效益主義","神命論","德性倫理學"],a:1,e:"它質疑道德是否只是因為上帝命令才成立。"},
+ {q:"「人按上帝的形像被造」出自：",o:["創世記 1:27","出埃及記 20:13","彌迦書 6:8"],a:0,e:"這是基督教人性尊嚴觀的根據。"},
+ {q:"好撒瑪利亞人的比喻記載在：",o:["馬太福音 5 章","路加福音 10 章","約翰福音 15 章"],a:1,e:"路加福音 10:25–37。"},
+ {q:"弗萊徹的處境倫理以甚麼為唯一絕對原則？",o:["十誡","聖愛（agape）","最大幸福"],a:1,e:"其他規則都只是經驗之談，可以因愛而改變。"},
+ {q:"「聽命勝於獻祭」出自：",o:["撒母耳記上 15:22","詩篇 23:1","箴言 3:5"],a:0,e:"本校網站金句，強調內心順服重於外在儀式。"},
+ {q:"十誡的前四條主要關乎：",o:["人與人","人與上帝","人與自然"],a:1,e:"後六條關乎人與人的關係。"},
+ {q:"為止痛用藥而可能縮短生命，可用哪個原則支持？",o:["雙重效果原則","普遍法則","最大幸福原則"],a:0,e:"行為意圖止痛，縮短生命只是被預見的副作用。"},
+ {q:"本科是否設校本評核？",o:["有，佔 15%","有，佔 20%","沒有，100% 公開試"],a:2,e:"教育局課程簡介寫明本科不設校本評核。"}
+];
+
+/* ===== 詞彙表 ===== */
+const GLOSS = [
+ ["規範倫理學","Normative Ethics"],["道德原則","Moral principle"],["道德規則","Moral rule"],["道德判斷","Moral judgement"],
+ ["效益主義","Utilitarianism"],["後果主義","Consequentialism"],["最大幸福原則","Greatest Happiness Principle"],["快樂計算","Hedonic Calculus"],
+ ["行為效益主義","Act Utilitarianism"],["規則效益主義","Rule Utilitarianism"],["不偏私","Impartiality"],
+ ["義務論","Deontology"],["善意志","Good Will"],["格律","Maxim"],["定言令式","Categorical Imperative"],["假言令式","Hypothetical Imperative"],
+ ["普遍化","Universalizability"],["完全義務","Perfect duty"],["不完全義務","Imperfect duty"],["自律","Autonomy"],["他律","Heteronomy"],
+ ["德性倫理學","Virtue Ethics"],["德性","Virtue"],["中庸之道","Golden Mean"],["實踐智慧","Practical Wisdom (Phronesis)"],["幸福（美好人生）","Eudaimonia"],
+ ["神命論","Divine Command Theory"],["游敘弗倫困境","Euthyphro Dilemma"],["自然律","Natural Law"],["處境倫理","Situation Ethics"],["雙重效果原則","Doctrine of Double Effect"],
+ ["道德兩難","Moral dilemma"],["價值衝突","Conflict of values"],["人權","Human rights"],["滑坡論證","Slippery slope argument"],
+ ["安樂死","Euthanasia"],["紓緩治療","Palliative care"],["道德地位","Moral status"],["生命神聖","Sanctity of life"],["管家職分","Stewardship"],
+ ["三位一體","Trinity"],["道成肉身","Incarnation"],["上帝的形像","Imago Dei"],["原罪","Original sin"],["恩典","Grace"],["救贖","Redemption"],
+ ["立約","Covenant"],["天國","Kingdom of God"],["登山寶訓","Sermon on the Mount"],["八福","Beatitudes"],["金律","Golden Rule"],
+ ["大誡命","Great Commandment"],["十誡","Ten Commandments"],["聖愛","Agape"],["比喻","Parable"],["復活","Resurrection"],
+ ["聖靈的果子","Fruit of the Spirit"],["良心","Conscience"],["虛己","Kenosis"],["長老會","Presbyterian Church"],
+ /* 商業倫理 */
+ ["持份者","Stakeholder"],["持份者理論","Stakeholder Theory"],["股東至上論","Shareholder Primacy"],["社會契約論","Social Contract Theory"],
+ ["公義論","Theory of Justice (Rawls)"],["企業社會責任","Corporate Social Responsibility (CSR)"],["漂綠","Greenwashing"],
+ ["可持續發展","Sustainable Development"],["環境、社會及管治","ESG"],["舉報人","Whistleblower"],["演算法偏見","Algorithmic bias"],["賄賂","Bribery"],
+ /* 傳媒倫理 */
+ ["第四權","The Fourth Estate"],["公眾利益","Public interest"],["煽情主義","Sensationalism"],["利益衝突","Conflict of interest"],
+ ["虛假資訊","Disinformation"],["同溫層／過濾氣泡","Echo chamber / Filter bubble"],["深偽","Deepfake"],["被遺忘權","Right to be forgotten"],
+ ["自我規管","Self-regulation"],["狗仔隊","Paparazzi"]
+];
+
+/* ===== 自評清單 ===== */
+const CHECK = [
+ "能說出道德原則與道德規則的分別，並舉例","能解釋行為效益主義與規則效益主義的分別","能說明定言令式兩條公式，並應用到情境",
+ "能分辨出於義務與合乎義務","能解釋中庸之道並舉兩個例子","能解釋神命論及游敘弗倫困境",
+ "能比較各理論的優點和批評","每個乙部議題都有「理論 + 基督教觀點」筆記","能背誦並解釋經文庫全部經文",
+ "能分析最少 5 個耶穌比喻或事件","完成最少 5 篇限時論述","完成最少 3 份整份試卷限時練習",
+ "能用六步流程分析商業倫理五個國際個案","能分辨公眾利益與公眾好奇，並分析傳媒倫理五個個案"
+];
+
+/* ===================== 以下程式碼不需修改 ===================== */
+const $=s=>document.querySelector(s);
+const byId=id=>document.getElementById(id);
+$("#schoolTitle").textContent=SCHOOL.name+" 倫理與宗教科";
+$("#schoolEn").textContent=SCHOOL.nameEn;
+$("#schoolMotto").textContent=SCHOOL.motto;
+$("#weekVerse").textContent=SCHOOL.verse;
+$("#footSchool").textContent="© "+new Date().getFullYear()+" "+SCHOOL.name;
+$("#schoolSite").href=SCHOOL.website;
+$("#classroomBtn").href=SCHOOL.classroom;
+$("#notices").innerHTML=SCHOOL.notices.map(n=>`<li><span class="tag">${n[0]}</span>${n[1]}</li>`).join("");
+
+(function(){const d=new Date(SCHOOL.examDate+"T08:30:00");const diff=Math.ceil((d-new Date())/86400000);
+ $("#countdown").textContent=diff>0?diff+" 日":"考試已完結";$("#examDateText").textContent="考試日期（老師設定）："+SCHOOL.examDate;})();
+
+/* ===== 分頁切換 ===== */
+function go(t){
+ document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("active",x.dataset.t===t));
+ document.querySelectorAll("main > section").forEach(s=>s.classList.toggle("show",s.id===t));
+ scrollTo(0,0);}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.t));
+
+function makeTabs(navSel,list,render){
+ $(navSel).innerHTML=list.map(u=>`<button data-id="${u.id}">${u.title}</button>`).join("");
+ document.querySelectorAll(navSel+" button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(navSel+" button").forEach(x=>x.classList.toggle("on",x===b));render(b.dataset.id);});
+ $(navSel+" button").click();}
+
+makeTabs("#ethicsNav",ETHICS,id=>{const u=ETHICS.find(x=>x.id===id);
+ $("#ethicsBox").innerHTML=`<div class="card"><h3>${u.title}</h3><p><strong>核心：</strong>${u.core}</p>
+ <h4>📌 核心概念</h4><table><tr><th>概念</th><th>英文</th><th>說明</th></tr>
+ ${u.concepts.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td></tr>`).join("")}</table>
+ <h4>🔍 應用示例</h4><p>${u.apply}</p>
+ <div class="grid"><div><h4>👍 優點</h4><ul>${u.pros.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <div><h4>👎 批評</h4><ul>${u.cons.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>
+ <h4>⚠️ 易錯點</h4>${u.mistakes.map(x=>`<div class="err">❌ ${x}</div>`).join("")}
+ <h4>💡 考試提示</h4><div class="tip">${u.tip}</div></div>`;});
+
+const ISS=ISSUES.map((s,i)=>({...s,id:String(i),title:s.t}));
+makeTabs("#issueNav",ISS,id=>{const s=ISS[+id];
+ $("#issueBox").innerHTML=`<div class="card"><h3>${s.t}</h3><h4>❓ 核心爭議</h4><ul>${s.q.map(x=>`<li>${x}</li>`).join("")}</ul>
+ <table><tr><th>效益主義</th><td>${s.u}</td></tr><tr><th>康德義務論</th><td>${s.k}</td></tr>
+ <tr><th>德性倫理學</th><td>${s.v}</td></tr><tr><th>✝️ 基督教觀點</th><td>${s.c}</td></tr></table>
+ <h4>🇭🇰 香港背景</h4><div class="tip">${s.hk}</div></div>`;});
+
+makeTabs("#christNav",CHRIST,id=>{const u=CHRIST.find(x=>x.id===id);
+ $("#christBox").innerHTML=`<div class="card"><h3>${u.title}</h3>
+ <table><tr><th>項目</th><th>英文／主題</th><th>說明</th></tr>
+ ${u.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table>
+ <h4>💡 考試提示</h4><div class="tip">${u.tip}</div></div>`;});
+
+const pTypes=["全部","短答","論述","基督教"];
+function renderPractice(f){
+ document.querySelectorAll("#pFilter button").forEach(b=>b.classList.toggle("on",b.textContent===f));
+ $("#pBox").innerHTML=PRACTICE.map((x,i)=>({...x,n:i+1})).filter(x=>f==="全部"||x.type===f).map(x=>`
+ <div class="card"><span class="tag">${x.p}</span><span class="tag">${x.type}</span>
+ <p><strong>第 ${x.n} 題：</strong>${x.q}</p>
+ <details><summary>答題框架</summary><ol>${x.f.map(y=>`<li>${y}</li>`).join("")}</ol></details></div>`).join("");}
+$("#pFilter").innerHTML=pTypes.map(t=>`<button>${t}</button>`).join("");
+document.querySelectorAll("#pFilter button").forEach(b=>b.onclick=()=>renderPractice(b.textContent));
+renderPractice("全部");
+
+function renderQuiz(){
+ let score=0,done=0;$("#score").textContent="得分：0 / 0";$("#quizBox").innerHTML="";
+ QUIZ.forEach((it,i)=>{const d=document.createElement("div");d.className="card";
+  d.innerHTML=`<p><strong>${i+1}. ${it.q}</strong></p>`;
+  it.o.forEach((op,j)=>{const s=document.createElement("span");s.className="quiz-opt";s.textContent=op;
+   s.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;done++;
+    if(j===it.a){s.classList.add("correct");score++;}else{s.classList.add("wrong");d.querySelectorAll(".quiz-opt")[it.a].classList.add("correct");}
+    d.querySelector(".explain").style.display="block";
+    $("#score").textContent=`得分：${score} / ${done}（共 ${QUIZ.length} 題）`;};
+   d.appendChild(s);});
+  const e=document.createElement("div");e.className="explain";e.textContent="💡 "+it.e;d.appendChild(e);
+  $("#quizBox").appendChild(d);});}
+renderQuiz();
+
+function renderGloss(k=""){k=k.trim().toLowerCase();
+ $("#gTable").innerHTML="<tr><th>中文</th><th>English</th></tr>"+GLOSS.filter(g=>!k||g[0].includes(k)||g[1].toLowerCase().includes(k))
+ .map(g=>`<tr><td>${g[0]}</td><td>${g[1]}</td></tr>`).join("");}
+$("#gSearch").oninput=e=>renderGloss(e.target.value);renderGloss();
+
+function updateProg(){const n=CHECK.filter((_,i)=>localStorage.getItem("yd-ers-ck-"+i)==="1").length,p=Math.round(n/CHECK.length*100);
+ ["#planBar","#homeBar"].forEach(s=>$(s).style.width=p+"%");
+ $("#planProg").textContent=$("#homeProg").textContent=`已完成 ${n} / ${CHECK.length}（${p}%）`;}
+$("#checklist").innerHTML=CHECK.map((c,i)=>`<label style="display:block;margin:.3rem 0"><input type="checkbox" data-i="${i}">${c}</label>`).join("");
+document.querySelectorAll("#checklist input").forEach(c=>{c.checked=localStorage.getItem("yd-ers-ck-"+c.dataset.i)==="1";
+ c.onchange=()=>{localStorage.setItem("yd-ers-ck-"+c.dataset.i,c.checked?"1":"0");updateProg();};});
+updateProg();
+
+for(let y=new Date().getFullYear();y>=2012;y--){const tr=document.createElement("tr");
+ tr.innerHTML=`<td>${y}</td><td><input type="checkbox" data-k="p1-${y}"></td><td><input type="checkbox" data-k="p2-${y}"></td>`;
+ $("#paperTable").appendChild(tr);}
+document.querySelectorAll("#paperTable input").forEach(c=>{c.checked=localStorage.getItem("yd-ers-"+c.dataset.k)==="1";
+ c.onchange=()=>localStorage.setItem("yd-ers-"+c.dataset.k,c.checked?"1":"0");});
+
+/* =========================================================
+   商業倫理／傳媒倫理：互動元件
+   ========================================================= */
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+document.addEventListener("click",e=>{const s=e.target.closest(".eth-b");if(s)s.classList.toggle("show");});
+["biz","media"].forEach(id=>{const p=byId(id);
+ p.querySelector(".reveal-all").onclick=()=>p.querySelectorAll(".eth-b").forEach(x=>x.classList.add("show"));
+ p.querySelector(".hide-all").onclick=()=>p.querySelectorAll(".eth-b").forEach(x=>x.classList.remove("show"));});
+
+function initCards(p,data){
+ const box=byId(p+"-cards");
+ function render(){box.innerHTML="";data.forEach(d=>{const c=document.createElement("div");c.className="eth-card";
+  c.innerHTML='<div class="f">'+d[0]+'</div><div class="k">'+d[1]+'</div>';c.onclick=()=>c.classList.toggle("flip");box.appendChild(c);});}
+ render();
+ byId(p+"-flipall").onclick=()=>box.querySelectorAll(".eth-card").forEach(c=>c.classList.add("flip"));
+ byId(p+"-flipnone").onclick=()=>box.querySelectorAll(".eth-card").forEach(c=>c.classList.remove("flip"));
+ byId(p+"-shuf").onclick=()=>{shuffle(data);render();};}
+
+function initSort(p,cats,items){
+ const ol=byId(p+"-sort"),res=byId(p+"-sortres");let done=0,ok=0;
+ function upd(){res.textContent="已答 "+done+" / "+items.length+"，答對 "+ok+" 題";}
+ function render(){ol.innerHTML="";done=0;ok=0;res.textContent="";
+  shuffle(items).forEach(it=>{const li=document.createElement("li");li.innerHTML=it[0]+"<br>";
+   cats.forEach(c=>{const b=document.createElement("button");b.textContent=c;
+    b.onclick=()=>{if(li.dataset.done)return;li.dataset.done="1";done++;
+     if(c===it[1]){b.classList.add("ok");ok++;}else{b.classList.add("no");li.insertAdjacentHTML("beforeend"," <small>答案："+it[1]+"</small>");}
+     upd();};li.appendChild(b);});ol.appendChild(li);});}
+ render();byId(p+"-sortreset").onclick=render;}
+
+function initMCQ(p,qs){
+ const box=byId(p+"-mcq"),res=byId(p+"-mcres");let done=0,ok=0;
+ function render(){box.innerHTML="";done=0;ok=0;res.textContent="";
+  qs.forEach((q,i)=>{const d=document.createElement("div");d.className="eth-mc";
+   d.innerHTML="<p><b>"+(i+1)+".</b> "+q.q+"</p>";
+   q.o.forEach((o,j)=>{const b=document.createElement("button");b.textContent="ABCD"[j]+". "+o;
+    b.onclick=()=>{if(d.dataset.done)return;d.dataset.done="1";done++;
+     d.querySelectorAll("button")[q.a].classList.add("ok");
+     if(j===q.a)ok++;else b.classList.add("no");
+     d.insertAdjacentHTML("beforeend",'<p class="eth-exp">'+q.e+"</p>");
+     res.textContent="已答 "+done+" / "+qs.length+"，得分 "+ok;};d.appendChild(b);});
+   box.appendChild(d);});}
+ render();byId(p+"-mcreset").onclick=render;}
+
+/* ===== 商業倫理資料 ===== */
+initCards("ethb",[
+ ["持份者","任何受企業決策影響，或能影響企業的人或團體"],
+ ["賄賂","以金錢或利益不當地影響他人的決策或交易"],
+ ["脅迫","以權勢、威脅或不當手段，迫使他人接受不情願的條款"],
+ ["欺騙","故意提供虛假或誤導資訊以獲利"],
+ ["偷竊","未經許可取走他人的財物、資金或資料"],
+ ["歧視","基於性別、種族、年齡等特徵不公平地對待他人"],
+ ["效益主義","為最多人帶來最大整體福利的行為就是對的"],
+ ["義務論","行為本身要符合道德原則和義務，不能只看結果"],
+ ["社會契約論","社會給予企業資源和合法地位，企業就要履行對社會的責任"],
+ ["公義論","重視公平；不平等時應採取有利於最不利者的措施（羅爾斯）"],
+ ["持份者理論","企業決策要平衡所有受影響者的利益，不只以股東為先"],
+ ["股東至上論","佛利民：企業唯一的社會責任是在守法前提下為股東增加利潤"],
+ ["CSR 四大範疇","經濟責任、法律責任、倫理責任、慈惠責任"],
+ ["漂綠","企業誇大自己的環保表現作宣傳，是一種欺騙"],
+ ["可持續發展","滿足當代需要，又不損害後代滿足其需要的能力（1987《布倫特蘭報告》）"],
+ ["ESG","環境（E）、社會（S）、管治（G）三方面的表現"],
+ ["舉報人","揭發機構內部不當行為的人"],
+ ["演算法偏見","人工智能從帶偏見的數據學習，延續或放大歧視"]
+]);
+initSort("ethb",["賄賂","脅迫","欺騙","偷竊","歧視"],[
+ ["採購經理收取供應商回佣，再把訂單交給對方","賄賂"],
+ ["西門子向多國官員行賄以取得合約","賄賂"],
+ ["工廠扣留外籍工人的護照，令他們無法離職","脅迫"],
+ ["扣留顧客的身份證件，迫他購買昂貴服務","脅迫"],
+ ["福士汽車安裝作弊軟件，令排放測試過關","欺騙"],
+ ["食品標籤隱瞞致敏成分","欺騙"],
+ ["Cambridge Analytica 未經同意取得 Facebook 用戶資料","偷竊"],
+ ["員工偷看顧客輸入的密碼，再盜取存款","偷竊"],
+ ["人工智能招聘系統給女性求職者較低評分","歧視"],
+ ["招聘時拒絕聘請孕婦","歧視"]
+]);
+initMCQ("ethb",[
+ {q:"以下哪一項屬於次要持份者？",o:["僱員","供應商","傳媒","股東"],a:2,e:"傳媒間接影響企業，屬次要持份者；其餘三項與企業有直接關係。"},
+ {q:"福士汽車排放造假主要屬於哪一類倫理問題？",o:["賄賂","脅迫","欺騙","歧視"],a:2,e:"故意隱瞞產品真實表現並以「環保」宣傳，屬欺騙（亦屬漂綠）。"},
+ {q:"「為最多人帶來最大整體福利的行為就是對的」是哪個理論的主張？",o:["義務論","效益主義","社會契約論","公義論"],a:1,e:"效益主義屬後果論，以整體效用判斷對錯。"},
+ {q:"根據羅爾斯的公義論，在不平等的情況下應採取有利於誰的措施？",o:["股東","大多數人","最不利者","政府"],a:2,e:"羅爾斯的差異原則：不平等只有在有利於最不利者時才可接受。"},
+ {q:"佛利民的股東至上論認為企業唯一的社會責任是：",o:["捐款做慈善","平衡所有持份者利益","在守法前提下為股東增加利潤","保護環境"],a:2,e:"這是持份者理論的對比觀點，常用作反方論點。"},
+ {q:"CSR 四大範疇中，哪一項屬於「自願做」？",o:["經濟責任","法律責任","倫理責任","慈惠責任"],a:3,e:"慈惠責任是自願的；經濟和法律責任是必須做，倫理責任是社會期望做。"},
+ {q:"寡頭壟斷市場最常見的倫理風險是：",o:["串通定價","產品種類太多","價格由市場決定","供應商太多"],a:0,e:"少數廠商容易協調價格，例如 OPEC 協調產量。"},
+ {q:"以下哪一項對 ISO 26000 的描述正確？",o:["是強制性的國際法律","是社會責任指引，不是認證標準","由聯合國在 2015 年發表","只適用於歐盟企業"],a:1,e:"ISO 26000 於 2010 年發表，只供參考，企業不能憑它取得證書。"},
+ {q:"富國銀行事件中，受罰最重的是前線員工而非訂立指標的高層。最適合用哪個理論批評？",o:["效益主義","公義論","股東至上論","社會契約論"],a:1,e:"公義論關注責任和代價分配是否公平。"},
+ {q:"安然事件後，美國通過了哪條法例加強上市公司的財務披露？",o:["《謝爾曼反托拉斯法》","《海外反腐敗法》","《沙賓法案》","《數碼服務法》"],a:2,e:"《沙賓法案》（Sarbanes-Oxley Act）於 2002 年通過。"}
+]);
+
+/* ===== 傳媒倫理資料 ===== */
+initCards("ethm",[
+ ["第四權","傳媒在立法、行政、司法以外監察政府和權力的角色"],
+ ["公眾利益","與社會整體福祉有關、公眾有正當需要知道的事"],
+ ["公眾好奇","公眾想知道但與社會福祉無關的事，例如名人私生活"],
+ ["狗仔隊","以跟蹤、偷拍方式拍攝名人的攝影記者"],
+ ["煽情主義","以誇張、血腥或色情內容吸引受眾"],
+ ["利益衝突","報道受廣告商、老闆或記者個人利益影響，失去獨立性"],
+ ["虛假資訊","故意製造並散播的虛假內容"],
+ ["同溫層／過濾氣泡","演算法只推送用戶喜歡的內容，令觀點越來越單一"],
+ ["深偽（deepfake）","用人工智能偽造的影像或聲音"],
+ ["被遺忘權","個人可要求搜尋引擎刪除過時或不相關的個人資料連結（2014 歐洲法院）"],
+ ["自我規管","由業界自行訂立守則和處理投訴，而非由政府立法管制"],
+ ["SPJ 四原則","追尋真相並報道、減少傷害、獨立行事、問責與透明"],
+ ["列維森調查","英國在《世界新聞報》竊聽醜聞後對報業文化和操守的調查"]
+]);
+initSort("ethm",["侵犯私隱","失實報道","煽情主義","利益衝突","欺騙手法"],[
+ ["記者入侵兇殺案受害人的手機留言信箱","侵犯私隱"],
+ ["狗仔隊用長鏡頭偷拍名人在家中的生活","侵犯私隱"],
+ ["記者捏造受訪者的引述和採訪場景","失實報道"],
+ ["未經核實就轉載網上傳言","失實報道"],
+ ["以大篇幅刊登血腥車禍照片吸引銷量","煽情主義"],
+ ["標題寫「全城恐慌」，內文卻沒有支持","煽情主義"],
+ ["因怕失去廣告收入，淡化大廣告商的產品問題","利益衝突"],
+ ["記者收受企業的旅遊招待後撰寫正面報道","利益衝突"],
+ ["記者以偽造的銀行文件取得名人專訪","欺騙手法"],
+ ["記者冒認警察向當事人套取資料","欺騙手法"]
+]);
+initMCQ("ethm",[
+ {q:"傳媒作為「第四權」是指它的哪個角色？",o:["娛樂大眾","監察政府和權力","為廣告商宣傳","制定法律"],a:1,e:"傳媒在立法、行政、司法以外監察權力。"},
+ {q:"以下哪一項最符合「公眾利益」？",o:["某歌手的戀情","某影星的新髮型","某官員挪用公款","某富豪的度假地點"],a:2,e:"揭發官員濫用公帑與社會福祉有關；其餘只屬公眾好奇。"},
+ {q:"英國《世界新聞報》竊聽醜聞揭發後，英國進行了哪項調查？",o:["列維森調查","沃倫委員會","水門事件調查","戴森調查"],a:0,e:"列維森調查（Leveson Inquiry）檢討英國報業的文化和操守。"},
+ {q:"根據 GDPR，違規企業最高可被罰款多少？",o:["1 萬歐元","全球年營業額的 1%","2,000 萬歐元或全球年營業額的 4%（以較高者為準）","沒有罰款"],a:2,e:"GDPR 於 2018 年生效，罰則以較高者為準。"},
+ {q:"「被遺忘權」由哪個案件確立？",o:["五角大樓文件案（1971）","Google Spain 案（2014）","Dominion 誹謗案（2023）","安然案（2001）"],a:1,e:"2014 年歐洲法院在 Google Spain 案確立。"},
+ {q:"以下哪一項不屬於 SPJ 倫理守則的四大原則？",o:["追尋真相並報道","減少傷害","追求最高收視率","問責與透明"],a:2,e:"第四項是「獨立行事」，追求收視率不是倫理原則。"},
+ {q:"BBC 記者以偽造銀行文件取得戴安娜專訪，最主要屬哪類問題？",o:["利益衝突","欺騙性採訪手法","煽情主義","仇恨言論"],a:1,e:"以偽造文件取得採訪，屬欺騙手法；2021 年獨立調查證實此事。"},
+ {q:"演算法只推送用戶喜歡的內容，令觀點越來越單一，稱為：",o:["深偽","被遺忘權","同溫層／過濾氣泡","支票簿新聞"],a:2,e:"同溫層會加劇社會極化。"}
+]);
+</script>
+
+
+</body></html>
